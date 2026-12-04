@@ -84,7 +84,10 @@ var docDefinition = {
 * `font: string`: name of the font
 * `fontSize: number`: size of the font in pt
 * `fontFeatures: string[]`: array of advanced typographic features supported in TTF fonts (supported features depend on font file)
-* `lineHeight: number`: the line height (default: 1)
+* `lineHeight: number`: line height multiplier (default: 1)
+* `lineHeightMode: string` controls how an explicitly set `lineHeight` is applied _(Minimal pdfmake version: 0.3.16)_
+  * `'fontHeight'` (default) multiplies the font's natural height by `lineHeight`.
+  * `'css'` uses `fontSize * lineHeight` and vertically centers the text in the line box.
 * `bold: boolean`: whether to use bold text (default: false)
 * `italics: boolean`: whether to use italic text (default: false)
 * `alignment: string`: ('left' or 'center' or 'right' or 'justify') the alignment of the text
