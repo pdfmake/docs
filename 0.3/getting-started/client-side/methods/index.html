@@ -5,7 +5,7 @@
     
       <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="revised" content="2026-11-22T17:37:15 CET">
+<meta name="revised" content="2026-12-04T18:03:25 CET">
 <title>Methods :: pdfmake</title>
 <link rel="shortcut icon" href="/docs/0.3/images/favicon.png" type="image/x-icon" />
 <link href="/docs/0.3/css/nucleus.css" rel="stylesheet">
@@ -555,7 +555,22 @@
 </span><span style="color:#75715e"></span><span style="color:#111">},</span> <span style="color:#75af00">err</span> <span style="color:#111">=&gt;</span> <span style="color:#111">{</span>
 	<span style="color:#75af00">console</span><span style="color:#111">.</span><span style="color:#75af00">error</span><span style="color:#111">(</span><span style="color:#75af00">err</span><span style="color:#111">);</span>
 <span style="color:#111">});</span>
-</code></pre></div><h4 id="url-resource-caching">URL resource caching</h4>
+</code></pre></div><h4 id="url-resource-concurrency">URL resource concurrency</h4>
+
+<div class="alert alert-warning" role="alert">Minimal version: <strong>0.3.16</strong></div>
+
+<p>The <code>setUrlResourceConcurrency(concurrency)</code> method limits concurrent URL resource downloads per document, including fonts, images, attachments and embedded files. The required value must be a positive integer; the default is <code>5</code>. Changes apply to subsequent <code>createPdf()</code> calls.</p>
+<div class="highlight"><pre style="color:#272822;background-color:#fafafa;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#75af00">pdfMake</span><span style="color:#111">.</span><span style="color:#75af00">setUrlResourceConcurrency</span><span style="color:#111">(</span><span style="color:#ae81ff">3</span><span style="color:#111">);</span>
+</code></pre></div><h4 id="url-protocols">URL protocols</h4>
+
+<div class="alert alert-warning" role="alert">Minimal version: <strong>0.3.16</strong></div>
+
+<p>Use <code>pdfMake.registerUrlProtocol(protocol, handler)</code> to add a URL scheme or replace its handler, and <code>pdfMake.unregisterUrlProtocol(protocol)</code> to remove it and clear its shared resource cache. HTTP and HTTPS are registered by default. Scheme names are case-insensitive and may include a trailing colon. Omitting <code>handler</code> registers the default Fetch-based handler, which can be used for schemes supported by the browser&rsquo;s Fetch API, such as <code>blob</code>:</p>
+<div class="highlight"><pre style="color:#272822;background-color:#fafafa;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#75af00">pdfMake</span><span style="color:#111">.</span><span style="color:#75af00">registerUrlProtocol</span><span style="color:#111">(</span><span style="color:#d88200">&#39;blob&#39;</span><span style="color:#111">);</span>
+</code></pre></div><p>You can then use a blob URL created with <code>URL.createObjectURL(imageBlob)</code> in the <code>images</code> dictionary. Keep the URL valid until PDF generation finishes and allow it in your <a href="#url-access-policy">URL Access Policy</a>.</p>
+<p>A custom handler receives <code>(url, headers, validateUrlAccessPolicy)</code> and returns a promise resolving to <code>{ buffer, url }</code>, where <code>buffer</code> is an <code>ArrayBuffer</code> or <code>Uint8Array</code> and <code>url</code> is a non-empty string identifying the final resource URL. pdfmake checks the initial and returned URLs against the configured policy. Before following each redirect, a custom handler must call <code>validateUrlAccessPolicy(targetUrl)</code>, which throws if access is denied. It allows access when no policy is configured.</p>
+<p>Registered protocols use the same download limit and caching settings as HTTP/HTTPS. Registration changes apply to subsequent <code>createPdf()</code> calls. For a custom handler example and details, see <a href="/docs/0.3/getting-started/server-side/methods/#url-protocols">URL protocols</a>.</p>
+<h4 id="url-resource-caching">URL resource caching</h4>
 
 <div class="alert alert-warning" role="alert">Minimal version: <strong>0.3.14</strong></div>
 
@@ -568,7 +583,8 @@
 
 <div class="alert alert-warning" role="alert">Minimal version: <strong>0.3.14</strong></div>
 
-<p>The <code>clearUrlResourceCache()</code> method synchronously removes shared HTTP/HTTPS resources without changing the caching setting or removing other VFS files. It takes no parameters. Call it between document generations, after active generations have finished:</p>
+<p>The <code>clearUrlResourceCache()</code> method synchronously removes shared resources for all currently registered URL schemes without changing the caching setting or removing other VFS files.</p>
+<p>Call it between document generations to make subsequent documents download URL resources again:</p>
 <div class="highlight"><pre style="color:#272822;background-color:#fafafa;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#75af00">pdfMake</span><span style="color:#111">.</span><span style="color:#75af00">clearUrlResourceCache</span><span style="color:#111">();</span>
 <span style="color:#75af00">pdfMake</span><span style="color:#111">.</span><span style="color:#75af00">createPdf</span><span style="color:#111">(</span><span style="color:#75af00">docDefinition</span><span style="color:#111">).</span><span style="color:#75af00">download</span><span style="color:#111">();</span>
 </code></pre></div><p>This method does not clear the browser&rsquo;s HTTP cache. For details see <a href="/docs/0.3/getting-started/server-side/methods/#clear-url-resource-cache">Clear URL resource cache</a>.</p>

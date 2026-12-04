@@ -5,7 +5,7 @@
     
       <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="revised" content="2026-11-22T17:37:15 CET">
+<meta name="revised" content="2026-12-04T18:03:25 CET">
 <title>Methods :: pdfmake</title>
 <link rel="shortcut icon" href="/docs/0.3/images/favicon.png" type="image/x-icon" />
 <link href="/docs/0.3/css/nucleus.css" rel="stylesheet">
@@ -512,7 +512,42 @@
 </span><span style="color:#75715e"></span><span style="color:#111">},</span> <span style="color:#75af00">err</span> <span style="color:#111">=&gt;</span> <span style="color:#111">{</span>
 	<span style="color:#75af00">console</span><span style="color:#111">.</span><span style="color:#75af00">error</span><span style="color:#111">(</span><span style="color:#75af00">err</span><span style="color:#111">);</span>
 <span style="color:#111">});</span>
-</code></pre></div><h4 id="url-resource-caching">URL resource caching</h4>
+</code></pre></div><h4 id="url-resource-concurrency">URL resource concurrency</h4>
+
+<div class="alert alert-warning" role="alert">Minimal version: <strong>0.3.16</strong></div>
+
+<p>The <code>setUrlResourceConcurrency(concurrency)</code> method limits concurrent URL resource downloads per document, including fonts, images, attachments and embedded files. The required value must be a positive integer; the default is <code>5</code>. Changes apply to subsequent <code>createPdf()</code> calls.</p>
+<div class="highlight"><pre style="color:#272822;background-color:#fafafa;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#75af00">pdfmake</span><span style="color:#111">.</span><span style="color:#75af00">setUrlResourceConcurrency</span><span style="color:#111">(</span><span style="color:#ae81ff">3</span><span style="color:#111">);</span>
+</code></pre></div><h4 id="url-protocols">URL protocols</h4>
+
+<div class="alert alert-warning" role="alert">Minimal version: <strong>0.3.16</strong></div>
+
+<p>Use <code>registerUrlProtocol(protocol, handler)</code> to add a URL scheme or replace its handler. HTTP and HTTPS are registered by default. Scheme names are case-insensitive and may include a trailing colon. Omitting <code>handler</code> registers the default Fetch-based handler.</p>
+<p>A handler receives <code>(url, headers, validateUrlAccessPolicy)</code> and returns a promise resolving to <code>{ buffer, url }</code>. <code>headers</code> contains the resource&rsquo;s request headers, or an empty object if none were specified. <code>buffer</code> must be an <code>ArrayBuffer</code> or <code>Uint8Array</code> (including a Node.js <code>Buffer</code>), and <code>url</code> must be a non-empty string identifying the final resource URL, or the original URL if there were no redirects.</p>
+<p>For example, map application URLs to known local files:</p>
+<div class="highlight"><pre style="color:#272822;background-color:#fafafa;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#00a8c8">var</span> <span style="color:#75af00">fs</span> <span style="color:#f92672">=</span> <span style="color:#75af00">require</span><span style="color:#111">(</span><span style="color:#d88200">&#39;fs&#39;</span><span style="color:#111">).</span><span style="color:#75af00">promises</span><span style="color:#111">;</span>
+<span style="color:#00a8c8">var</span> <span style="color:#75af00">path</span> <span style="color:#f92672">=</span> <span style="color:#75af00">require</span><span style="color:#111">(</span><span style="color:#d88200">&#39;path&#39;</span><span style="color:#111">);</span>
+<span style="color:#00a8c8">var</span> <span style="color:#75af00">assets</span> <span style="color:#f92672">=</span> <span style="color:#111">{</span>
+  <span style="color:#d88200">&#39;asset://logo&#39;</span><span style="color:#f92672">:</span> <span style="color:#75af00">path</span><span style="color:#111">.</span><span style="color:#75af00">join</span><span style="color:#111">(</span><span style="color:#ae81ff">__</span><span style="color:#75af00">dirname</span><span style="color:#111">,</span> <span style="color:#d88200">&#39;images/logo.png&#39;</span><span style="color:#111">)</span>
+<span style="color:#111">};</span>
+
+<span style="color:#75af00">pdfmake</span><span style="color:#111">.</span><span style="color:#75af00">setUrlAccessPolicy</span><span style="color:#111">(</span><span style="color:#75af00">url</span> <span style="color:#111">=&gt;</span> <span style="color:#111">Object</span><span style="color:#111">.</span><span style="color:#75af00">prototype</span><span style="color:#111">.</span><span style="color:#75af00">hasOwnProperty</span><span style="color:#111">.</span><span style="color:#75af00">call</span><span style="color:#111">(</span><span style="color:#75af00">assets</span><span style="color:#111">,</span> <span style="color:#75af00">url</span><span style="color:#111">));</span>
+<span style="color:#75af00">pdfmake</span><span style="color:#111">.</span><span style="color:#75af00">registerUrlProtocol</span><span style="color:#111">(</span><span style="color:#d88200">&#39;asset&#39;</span><span style="color:#111">,</span> <span style="color:#00a8c8">async</span> <span style="color:#111">(</span><span style="color:#75af00">url</span><span style="color:#111">,</span> <span style="color:#75af00">headers</span><span style="color:#111">,</span> <span style="color:#75af00">validateUrlAccessPolicy</span><span style="color:#111">)</span> <span style="color:#111">=&gt;</span> <span style="color:#111">{</span>
+  <span style="color:#00a8c8">var</span> <span style="color:#75af00">buffer</span> <span style="color:#f92672">=</span> <span style="color:#00a8c8">await</span> <span style="color:#75af00">fs</span><span style="color:#111">.</span><span style="color:#75af00">readFile</span><span style="color:#111">(</span><span style="color:#75af00">assets</span><span style="color:#111">[</span><span style="color:#75af00">url</span><span style="color:#111">]);</span>
+  <span style="color:#75715e">// This handler reads a local file and does not follow redirects.
+</span><span style="color:#75715e"></span>  <span style="color:#00a8c8">return</span> <span style="color:#111">{</span> <span style="color:#75af00">buffer</span><span style="color:#f92672">:</span> <span style="color:#75af00">buffer</span><span style="color:#111">,</span> <span style="color:#75af00">url</span><span style="color:#f92672">:</span> <span style="color:#75af00">url</span> <span style="color:#111">};</span>
+<span style="color:#111">});</span>
+
+<span style="color:#00a8c8">var</span> <span style="color:#75af00">docDefinition</span> <span style="color:#f92672">=</span> <span style="color:#111">{</span>
+  <span style="color:#75af00">content</span><span style="color:#f92672">:</span> <span style="color:#111">[{</span> <span style="color:#75af00">image</span><span style="color:#f92672">:</span> <span style="color:#d88200">&#39;logo&#39;</span> <span style="color:#111">}],</span>
+  <span style="color:#75af00">images</span><span style="color:#f92672">:</span> <span style="color:#111">{</span> <span style="color:#75af00">logo</span><span style="color:#f92672">:</span> <span style="color:#111">{</span> <span style="color:#75af00">url</span><span style="color:#f92672">:</span> <span style="color:#d88200">&#39;asset://logo&#39;</span><span style="color:#111">,</span> <span style="color:#75af00">cache</span><span style="color:#f92672">:</span> <span style="color:#00a8c8">true</span> <span style="color:#111">}</span> <span style="color:#111">}</span>
+<span style="color:#111">};</span>
+
+<span style="color:#75af00">pdfmake</span><span style="color:#111">.</span><span style="color:#75af00">createPdf</span><span style="color:#111">(</span><span style="color:#75af00">docDefinition</span><span style="color:#111">).</span><span style="color:#75af00">write</span><span style="color:#111">(</span><span style="color:#d88200">&#39;document.pdf&#39;</span><span style="color:#111">);</span>
+</code></pre></div><p>The <a href="#url-access-policy">URL Access Policy</a> checks the initial URL before the handler runs and the returned URL before data is stored. The policy must return <code>true</code> synchronously to allow access. If a custom handler follows redirects, it must call <code>validateUrlAccessPolicy(targetUrl)</code> before following each redirect. This validator throws if access is denied; it does not return a boolean. When no policy is configured, the validator allows access.</p>
+<p>Registered protocols can be used in font, image, attachment and embedded file definitions. They use the same <a href="#url-resource-concurrency">download limit</a> and <a href="#url-resource-caching">caching settings</a> as HTTP/HTTPS. Custom handlers are responsible for any local file access they perform.</p>
+<p>Call <code>pdfmake.unregisterUrlProtocol('asset')</code> to remove a handler and clear shared cache entries for that scheme. Removing an overridden HTTP/HTTPS handler does not restore the default; call <code>pdfmake.registerUrlProtocol('https')</code> to restore it. Protocol names must be valid URL schemes, such as <code>asset</code> or <code>https:</code>, and a supplied handler must be a function. Registration changes apply to subsequent <code>createPdf()</code> calls; documents already being generated keep their handlers.</p>
+<h4 id="url-resource-caching">URL resource caching</h4>
 
 <div class="alert alert-warning" role="alert">Minimal version: <strong>0.3.14</strong></div>
 
@@ -547,7 +582,7 @@
 
 <div class="alert alert-warning" role="alert">Minimal version: <strong>0.3.14</strong></div>
 
-<p>The <code>clearUrlResourceCache()</code> method removes all shared virtual file system entries whose names start with <code>http://</code> or <code>https://</code>, regardless of case. Other VFS files, such as registered fonts stored under file names, are preserved. The method takes no parameters and runs synchronously.</p>
+<p>The <code>clearUrlResourceCache()</code> method synchronously removes shared resources for all currently registered URL schemes without changing the caching setting or removing other VFS files.</p>
 <p>Call it between document generations to make subsequent documents download URL resources again:</p>
 <div class="highlight"><pre style="color:#272822;background-color:#fafafa;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#75af00">pdfmake</span><span style="color:#111">.</span><span style="color:#75af00">clearUrlResourceCache</span><span style="color:#111">();</span>
 <span style="color:#75af00">pdfmake</span><span style="color:#111">.</span><span style="color:#75af00">createPdf</span><span style="color:#111">(</span><span style="color:#75af00">docDefinition</span><span style="color:#111">).</span><span style="color:#75af00">write</span><span style="color:#111">(</span><span style="color:#d88200">&#39;document.pdf&#39;</span><span style="color:#111">);</span>
