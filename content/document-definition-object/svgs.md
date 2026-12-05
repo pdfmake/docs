@@ -1,6 +1,6 @@
 +++
 title = "SVGs"
-description = ""
+description = "Configure svgs in pdfmake 0.3 with examples, options and usage notes."
 weight = 2110
 alwaysopen = true
 +++
@@ -9,7 +9,7 @@ SVGs are much like [images](/docs/0.3/document-definition-object/images/) except
 
 {{% alert theme="warning" %}}The SVG node expects a valid SVG value. If the value is invalid or empty, an error is thrown.{{% /alert %}}
 
-Library [SVG-to-PDFKit](https://github.com/alafr/SVG-to-PDFKit) is used to transformation from SVG to PDF document.
+Library [`@pdfmake/svg-to-pdfkit`](https://github.com/pdfmake/svg-to-pdfkit) is used to transformation from SVG to PDF document.
 
 Node `svg` value can be string or `SVGElement` object (is available only in browser).
 
@@ -29,10 +29,10 @@ var docDefinition = {
     },
     {
       // if you specify height, svg will scale proportionally
-      // Minimal pdfmake version: 0.3.2  
+      // Minimal pdfmake version: 0.3.2
       svg: '<svg width="300" height="200" viewBox="0 0 300 200">...</svg>',
       height: 100
-    },      
+    },
     {
       // if you specify both width and height - svg will be stretched
       svg: '<svg width="300" height="200" viewBox="0 0 300 200">...</svg>',
@@ -53,3 +53,7 @@ var docDefinition = {
   ]
 };
 ```
+
+## SVG resources and errors
+
+Current versions use the maintained `@pdfmake/svg-to-pdfkit` fork. Since **0.3.15**, invalid or missing images embedded in SVG reject generation instead of being silently omitted. Await the output Promise and handle its error; resource and local-file policies still apply. See [diagnostics](/docs/0.3/guides/errors/).

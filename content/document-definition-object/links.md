@@ -1,6 +1,6 @@
 +++
 title = "Links"
-description = ""
+description = "Configure links in pdfmake 0.3 with examples, options and usage notes."
 weight = 2120
 alwaysopen = true
 +++
@@ -25,8 +25,18 @@ var dd = {
 };
 ```
 
-##### Properties
+## Properties
 
 - `link` (`string`) - URL to external site
 - `linkToPage` (`number`) - link to page number
 - `linkToDestination` (`string`) - link to document destination
+
+## Unicode hyperlinks
+
+Since **0.3.16**, `link` normalizes internationalized domain names and Unicode URL paths into PDF-compatible ASCII URLs while preserving existing percent escapes. The displayed label is unchanged; Unicode labels still need a suitable font. A hyperlink annotation does not download the target as a document resource.
+
+```js
+var dd = {
+  content: [{ text: 'Unicode URL', link: 'https://č.example.com/ΕΛΛΗΝΙΚΑ?search=字#😀' }]
+};
+```

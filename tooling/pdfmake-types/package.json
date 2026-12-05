@@ -1,0 +1,49 @@
+{
+  "name": "pdfmake",
+  "version": "0.3.16",
+  "types": "types/index.d.ts",
+  "exports": {
+    ".": {
+      "browser": {
+        "types": "./types/browser.d.ts",
+        "default": "./build/pdfmake.js"
+      },
+      "node": {
+        "import": {
+          "types": "./types/index.d.mts",
+          "default": "./js/pdfmake.node.mjs"
+        },
+        "require": {
+          "types": "./types/index.d.ts",
+          "default": "./js/pdfmake.node.cjs"
+        }
+      },
+      "types": "./types/index.d.ts",
+      "default": "./build/pdfmake.js"
+    },
+    "./build/*.js": "./build/*.js",
+    "./build/*.map": "./build/*.map",
+    "./build/fonts/Roboto/*": "./build/fonts/Roboto/*",
+    "./build/*": "./build/*.js",
+    "./fonts/*.js": "./fonts/*.js",
+    "./fonts/Roboto/*": "./fonts/Roboto/*",
+    "./fonts/*": "./fonts/*.js",
+    "./standard-fonts/*.js": "./standard-fonts/*.js",
+    "./standard-fonts/*": "./standard-fonts/*.js",
+    "./js": "./js/pdfmake.node.cjs",
+    "./js/index": "./js/pdfmake.node.cjs",
+    "./js/index.js": "./js/pdfmake.node.cjs",
+    "./src": "./src/index.js",
+    "./src/*.js": "./src/*.js",
+    "./src/*.cjs": "./src/*.cjs",
+    "./src/*": "./src/*.js",
+    "./*": "./*",
+    "./interfaces": {
+      "types": "./interfaces.d.ts"
+    },
+    "./interfaces.js": {
+      "types": "./interfaces.d.ts"
+    }
+  },
+  "description": "Declaration-only snapshot of the local unreleased library branch; not a published runtime."
+}
