@@ -2,7 +2,7 @@
 title = "Méthodes de sortie du navigateur"
 description = "Téléchargez, ouvrez ou imprimez des PDF et obtenez leurs octets ou Blob avec les méthodes Promise de pdfmake 0.3 pour navigateur."
 weight = 11
-sourceDigest = "f69f5556c2e28d9323b3138c4731cca34aab6db68eb30a591f8dbcd51c05d4a9"
+sourceDigest = "60bd493ddbd24aa5c810aa17f9ae5d32a759107238237428472364c4f57d8db7"
 +++
 
 ## Créer un document
@@ -104,7 +104,7 @@ pdfMake.createPdf(docDefinition).download();
 
 ## Téléchargements URL simultanés {#url-resource-concurrency}
 
-API de développement amont pour **0.3.16** ; indisponible dans le moteur 0.3.15 fixé pour le playground.
+Disponible depuis **0.3.16**.
 
 `setUrlResourceConcurrency(concurrency)` limite les téléchargements simultanés par document pour les polices, images, pièces jointes et fichiers intégrés. L’argument obligatoire est un entier positif ; la valeur par défaut est `5`. Les modifications concernent les appels `createPdf()` suivants.
 
@@ -114,7 +114,7 @@ pdfMake.setUrlResourceConcurrency(3);
 
 ## Protocoles URL {#url-protocols}
 
-API de développement amont pour **0.3.16** ; indisponible dans le moteur 0.3.15 fixé pour le playground.
+Disponible depuis **0.3.16**.
 
 `registerUrlProtocol(protocol, handler)` enregistre ou remplace un schéma URL ; `unregisterUrlProtocol(protocol)` le supprime et vide son cache partagé. HTTP et HTTPS sont enregistrés initialement. Les noms sont insensibles à la casse et acceptent un deux-points final. Sans gestionnaire, Fetch est utilisé ; dans le navigateur, cela permet aussi des schémas comme `blob`.
 

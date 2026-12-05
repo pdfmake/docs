@@ -10,7 +10,7 @@ SVGs ähneln [Bildern](/docs/0.3/de/document-definition-object/images/), derzeit
 > **Note:** Der SVG-Knoten erwartet einen gültigen SVG-Wert. Ist der Wert ungültig oder leer, wird ein Fehler ausgelöst.
 
 
-Für die Umwandlung von SVG in ein PDF-Dokument wird die Bibliothek [SVG-to-PDFKit](https://github.com/alafr/SVG-to-PDFKit) verwendet.
+Für die Umwandlung von SVG in ein PDF-Dokument wird die Bibliothek [`@pdfmake/svg-to-pdfkit`](https://github.com/pdfmake/svg-to-pdfkit) verwendet.
 
 Der Wert des Knotens `svg` kann eine Zeichenfolge oder ein `SVGElement`-Objekt sein (letzteres ist nur im Browser verfügbar).
 
@@ -101,3 +101,7 @@ var docDefinition: TDocumentDefinitions = {
   ]
 };
 ```
+
+## SVG-Ressourcen und Fehler
+
+Aktuelle Versionen verwenden den gepflegten Fork `@pdfmake/svg-to-pdfkit`. Seit **0.3.15** führen ungültige oder fehlende eingebettete SVG-Bilder zu einer abgelehnten Generierung, statt still zu fehlen. Warte auf das Ausgabe-Promise und behandle den Fehler; Ressourcen- und Dateirichtlinien gelten weiterhin. Siehe [Diagnosen](/docs/0.3/de/guides/errors/).

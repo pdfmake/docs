@@ -90,3 +90,7 @@ New downloads are stored per document by default. `cache: true` stores new data 
 See [URL resource caching](/docs/0.3/getting-started/server-side/methods/#url-resource-caching) for configuration and cache security.
 
 Starting in **0.3.16**, fonts, images, attachments and embedded files may use [registered URL protocols](/docs/0.3/getting-started/server-side/methods/#url-protocols) and share the per-document [download limit](/docs/0.3/getting-started/server-side/methods/#url-resource-concurrency).
+
+## Image reuse
+
+Since **0.3.15**, identical base64 and binary images are deduplicated to reduce PDF size. Reuse an `images` dictionary key for clarity. This PDF-image reuse is separate from network-resource caching; see [resource security](/docs/0.3/guides/resource-security/).

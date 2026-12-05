@@ -116,8 +116,8 @@ Los paquetes de fuentes estándar están disponibles en el directorio `build/sta
 Por ejemplo, para usar Helvetica:
 
 ```html
-<script src="https://unpkg.com/pdfmake@0.3.15/build/pdfmake.min.js"></script>
-<script src="https://unpkg.com/pdfmake@0.3.15/build/standard-fonts/Helvetica.js"></script>
+<script src="https://unpkg.com/pdfmake@0.3.16/build/pdfmake.min.js"></script>
+<script src="https://unpkg.com/pdfmake@0.3.16/build/standard-fonts/Helvetica.js"></script>
 <script>
   var docDefinition = {
     content: ['First paragraph', 'Another paragraph'],

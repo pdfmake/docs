@@ -21,6 +21,12 @@ Both entry points expose a singleton. Configure fonts, policies and layouts at a
 | `setLocalAccessPolicy(callback)` | Node, since 0.3.8 | Allow local resources only when callback returns `true` synchronously |
 | `addVirtualFileSystem(vfs)` | Browser | Add base64 font/resource data to the virtual filesystem |
 | `addFontContainer(container)` | Browser | Register a packaged font container |
+| `setUrlResourceCaching(enabled)` | Both, since 0.3.14 | Configure shared URL cache writes; disabled by default. Existing shared reads remain possible. |
+| `clearUrlResourceCache()` | Both, since 0.3.14 | Remove shared entries for currently registered URL schemes between generations. |
+| `setUrlResourceConcurrency(concurrency)` | Both, since 0.3.16 | Positive integer download limit per document; default `5`. |
+| `registerUrlProtocol(protocol, handler?)` | Both, since 0.3.16 | Register or replace a URL scheme; omitted handler uses Fetch. |
+| `unregisterUrlProtocol(protocol)` | Both, since 0.3.16 | Remove a scheme handler and clear its shared cache. |
+| `validateDocument(input, options?)` | local branch, unreleased | Read-only static diagnostics; does not execute callbacks or access resources. |
 
 ## Render
 

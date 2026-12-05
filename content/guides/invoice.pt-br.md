@@ -2,12 +2,12 @@
 title = "Exemplo de fatura"
 description = "Gere um PDF de fatura completo com estilos reutilizáveis, cabeçalho de tabela repetido, totais e numeração de páginas."
 weight = 1
-sourceDigest = "5b32ba2dd0abb9304b4927b0b44f3b125d7d20a97ab603f0584ab0ae2d63831c"
+sourceDigest = "8d63938f531648490ca04f602b1dd5e73637b042cc5846d987b22ed8dc5a218c"
 +++
 
 ## Execute o exemplo
 
-Instale `pdfmake@0.3.15`, salve este código como `invoice.cjs` e execute `node invoice.cjs`. Ele usa Helvetica padrão com conteúdo ASCII para evitar recursos externos. Para maior cobertura de idiomas, use fontes incorporadas.
+Instale `pdfmake@0.3.16`, salve este código como `invoice.cjs` e execute `node invoice.cjs`. Ele usa Helvetica padrão com conteúdo ASCII para evitar recursos externos. Para maior cobertura de idiomas, use fontes incorporadas.
 
 ```js
 // docs-test: invoice

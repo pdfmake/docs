@@ -112,6 +112,7 @@ L’héritage des styles nommés avec `extends` est disponible depuis **0.3.3**.
 | `color`, `background` | Nom de couleur ou chaîne hexadécimale | Couleur du texte et arrière-plan du texte |
 | `characterSpacing` | Nombre, en points | Espacement supplémentaire entre les caractères |
 | `wordBreak` | `'normal'` (par défaut), `'break-all'` | Comportement du retour à la ligne |
+| `noWrap` | boolean | Supprimer les coupures automatiques ; un `\n` explicite commence toujours une nouvelle ligne. |
 | `fontFeatures` | Tableau de chaînes | Fonctionnalités typographiques propres à la police |
 | `style` | Chaîne ou tableau de chaînes | Styles nommés à appliquer |
 | `markerColor` | Couleur | Couleur de la puce |
@@ -151,4 +152,56 @@ Utilisez les noms de champs documentés par pdfmake. Il n’existe ni cascade CS
 
 ## lineHeightMode
 
-Base de hauteur de ligne : `fontHeight` (par défaut) ou `css` (développement amont) ; le mode CSS utilise `fontSize × lineHeight` si la hauteur est explicite.
+Depuis **0.3.16**, `lineHeightMode` contrôle une `lineHeight` explicitement définie. Le mode par défaut `fontHeight` multiplie la hauteur naturelle de la police par `lineHeight`. Le mode `css` utilise `fontSize × lineHeight` et centre verticalement le texte dans la boîte de ligne. Sans `lineHeight` explicite, les métriques naturelles de la police s’appliquent.
+
+**JavaScript**
+
+```js
+var dd = {
+  content: [
+    { text: 'Natural font height', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'fontHeight' },
+    { text: 'CSS line box', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'css' }
+  ]
+};
+```
+
+**TypeScript**
+
+```ts
+import type { TDocumentDefinitions } from "pdfmake/interfaces";
+
+var dd: TDocumentDefinitions = {
+  content: [
+    { text: 'Natural font height', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'fontHeight' },
+    { text: 'CSS line box', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'css' }
+  ]
+};
+```
+
+## Retours à la ligne et Unicode
+
+Depuis **0.3.16**, les retours à la ligne normaux suivent Unicode 18.0.0 (UAX #14), y compris entre fragments de styles différents. `noWrap: true` supprime les coupures automatiques mais conserve les sauts de ligne explicites. `wordBreak: 'break-all'` coupe aux limites des points de code Unicode et traite CRLF comme un seul saut explicite. La police doit toujours contenir les glyphes nécessaires.
+
+**JavaScript**
+
+```js
+var dd = {
+  content: [
+    { text: 'First line\nSecond line', noWrap: true },
+    { columns: [{ width: 140, text: 'LongUnbrokenIdentifier0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', wordBreak: 'break-all' }] }
+  ]
+};
+```
+
+**TypeScript**
+
+```ts
+import type { TDocumentDefinitions } from "pdfmake/interfaces";
+
+var dd: TDocumentDefinitions = {
+  content: [
+    { text: 'First line\nSecond line', noWrap: true },
+    { columns: [{ width: 140, text: 'LongUnbrokenIdentifier0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', wordBreak: 'break-all' }] }
+  ]
+};
+```

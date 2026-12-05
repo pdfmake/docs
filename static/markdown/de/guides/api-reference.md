@@ -21,6 +21,12 @@ Beide Einstiegspunkte stellen ein Singleton bereit. Konfiguriere Schriften, Rich
 | `setLocalAccessPolicy(callback)` | Node.js, seit 0.3.8 | Lokale Ressourcen nur zulassen, wenn der Callback synchron `true` zurückgibt |
 | `addVirtualFileSystem(vfs)` | Browser | Base64-Schrift- und Ressourcendaten zum virtuellen Dateisystem hinzufügen |
 | `addFontContainer(container)` | Browser | Einen gebündelten Schriftcontainer registrieren |
+| `setUrlResourceCaching(enabled)` | Beide, seit 0.3.14 | Gemeinsame URL-Cache-Schreibzugriffe konfigurieren; standardmäßig deaktiviert. Gemeinsame Lesezugriffe bleiben möglich. |
+| `clearUrlResourceCache()` | Beide, seit 0.3.14 | Gemeinsame Einträge aktuell registrierter URL-Schemas zwischen Generierungen entfernen. |
+| `setUrlResourceConcurrency(concurrency)` | Beide, seit 0.3.16 | Positive ganze Zahl als Downloadlimit pro Dokument; Standard `5`. |
+| `registerUrlProtocol(protocol, handler?)` | Beide, seit 0.3.16 | URL-Schema registrieren oder ersetzen; ohne Handler wird Fetch verwendet. |
+| `unregisterUrlProtocol(protocol)` | Beide, seit 0.3.16 | Schema-Handler entfernen und dessen gemeinsamen Cache leeren. |
+| `validateDocument(input, options?)` | lokaler Zweig, unveröffentlicht | Statische Diagnose ohne Änderungen; führt keine Callbacks aus und greift nicht auf Ressourcen zu. |
 
 ## Rendern
 

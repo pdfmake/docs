@@ -3,7 +3,7 @@ title = "Imagens"
 description = "Incorpore imagens PNG e JPEG usando URLs de dados, recursos nomeados, arquivos ou URLs externas aprovadas."
 weight = 2100
 alwaysopen = true
-sourceDigest = "d64a5d7d52e1a936b1f840f74fc7cf079f6c6bb43f3ed8d89595c9f9e9773a0c"
+sourceDigest = "1841bcdd8c4ac0ad1b7ca9ec9342f9dbe9a72477b926428d3509f6e19aef1e90"
 +++
 
 ## Reutilize dados PNG ou JPEG incorporados
@@ -79,3 +79,7 @@ Novos downloads são armazenados por documento por padrão. `cache: true` armaze
 Consulte [Cache de recursos URL](/docs/0.3/pt-br/getting-started/server-side/methods/#url-resource-caching) para configuração e segurança do cache.
 
 A partir de **0.3.16**, fontes, imagens, anexos e arquivos incorporados podem usar [protocolos URL registrados](/docs/0.3/pt-br/getting-started/server-side/methods/#url-protocols) e compartilham o [limite de downloads por documento](/docs/0.3/pt-br/getting-started/server-side/methods/#url-resource-concurrency).
+
+## Reutilização de imagens
+
+Desde **0.3.15**, imagens base64 e binárias idênticas são deduplicadas para reduzir o tamanho do PDF. Reutilize uma chave do dicionário `images` para maior clareza. Essa reutilização no PDF é independente do cache de rede; consulte [Segurança de recursos](/docs/0.3/pt-br/guides/resource-security/).

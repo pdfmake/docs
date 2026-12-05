@@ -1,12 +1,15 @@
 {
   "source": "pdfmake local improvement branch (unreleased)",
   "files": {
-    "package.json": "4b4f1013beb83823516a2582384f8947828e3d4e7a4d9c52f16a403a745ab547",
-    "interfaces.d.ts": "055a77510644239ca3aa71232fef925f9a1ceaecdadec3fe285513830b5a830b",
+    "package.json": "8b43febeca1e2ea2ecb49008cddbb0098e47f0f1cba813b5529d72fe82e8bb3d",
+    "interfaces.d.ts": "cd69dba45bbe91a0ad3ab9582af38e8596e447f5967aa8c9baba3734810e9635",
     "types/interfaces.d.ts": "68cb79e67f0fe70e1eb3c9ba74b7b1a24e69de5e2f755fb31d500acb91619c28",
-    "types/index.d.ts": "c6fb0e0b37f900c23ae90e53c1a05d0004dd1116dac42f136d1489739c0605ea",
-    "types/browser.d.ts": "2edcad905324c15712ab8db9b8acfaa30ef95feb8002abb6d14b0fd84569b32f",
+    "types/index.d.ts": "46f7c33c935f238b1103435d8cd45b1fa24717b083acd4838b0c2c32d1e4cb64",
+    "types/index.d.mts": "2eb34847c9d8102747b1b385b1b78b3785d8e0b4b411077864c7192b00329cf4",
+    "types/browser.d.ts": "95859b574a88ef7acb6b391ad22177e2022886ca4a9f5c4b296172b7e7878c66",
     "types/LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+    "js/pdfmake.node.d.cts": "f2f8e9b40ea502547cedfd92d805c114fb3aa8ec77c3ea0d9ade70a0adb6f172",
+    "js/pdfmake.node.d.mts": "3daeb9f1ff25d48d30c4a1ec1506150a6330ff57b182ab578030e68449696697",
     "build/pdfmake.d.ts": "2d78a48f6ec6dcd52f1c06d7ef7c5aab379ec11a7c1eb4b26cb2c49532e1afd8",
     "build/pdfmake.min.d.ts": "2d78a48f6ec6dcd52f1c06d7ef7c5aab379ec11a7c1eb4b26cb2c49532e1afd8",
     "build/vfs_fonts.d.ts": "dc30b34e4b25359d0cb9604492aa724cfca81d38de9d6fa060b2250a8fb87811"

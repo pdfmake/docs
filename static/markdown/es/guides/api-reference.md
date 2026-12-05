@@ -21,6 +21,12 @@ Ambos puntos de entrada exponen un singleton. Configura las fuentes, las políti
 | `setLocalAccessPolicy(callback)` | Node, desde 0.3.8 | Permite recursos locales solo si el callback devuelve `true` de forma síncrona |
 | `addVirtualFileSystem(vfs)` | Navegador | Añade datos Base64 de fuentes y recursos al sistema de archivos virtual |
 | `addFontContainer(container)` | Navegador | Registra un contenedor de fuentes empaquetado |
+| `setUrlResourceCaching(enabled)` | Ambos, desde 0.3.14 | Configurar escrituras en la caché URL compartida; desactivadas por defecto. Las lecturas compartidas siguen siendo posibles. |
+| `clearUrlResourceCache()` | Ambos, desde 0.3.14 | Eliminar entre generaciones las entradas compartidas de esquemas URL registrados actualmente. |
+| `setUrlResourceConcurrency(concurrency)` | Ambos, desde 0.3.16 | Entero positivo como límite de descargas por documento; valor predeterminado `5`. |
+| `registerUrlProtocol(protocol, handler?)` | Ambos, desde 0.3.16 | Registrar o reemplazar un esquema URL; sin manejador se usa Fetch. |
+| `unregisterUrlProtocol(protocol)` | Ambos, desde 0.3.16 | Eliminar un manejador de esquema y vaciar su caché compartida. |
+| `validateDocument(input, options?)` | rama local, sin publicar | Diagnósticos estáticos sin modificaciones; no ejecuta callbacks ni accede a recursos. |
 
 ## Renderizar
 

@@ -153,3 +153,7 @@ Les nouveaux téléchargements sont conservés par document par défaut. `cache:
 Consultez [le cache des ressources URL](/docs/0.3/fr/getting-started/server-side/methods/#url-resource-caching) pour la configuration et la sécurité du cache.
 
 À partir de **0.3.16**, les polices, images, pièces jointes et fichiers intégrés peuvent utiliser des [protocoles URL enregistrés](/docs/0.3/fr/getting-started/server-side/methods/#url-protocols) et partagent la [limite de téléchargement par document](/docs/0.3/fr/getting-started/server-side/methods/#url-resource-concurrency).
+
+## Réutiliser les images
+
+Depuis **0.3.15**, les images base64 et binaires identiques sont dédupliquées pour réduire la taille du PDF. Réutilisez une clé du dictionnaire `images` pour plus de clarté. Cette réutilisation dans le PDF est distincte du cache réseau ; voir [Sécurité des ressources](/docs/0.3/fr/guides/resource-security/).

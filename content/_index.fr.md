@@ -2,7 +2,7 @@
 title = "Vue d’ensemble"
 description = "Créez des PDF avec pdfmake 0.3 : guides progressifs, exemples exécutables et référence pour JavaScript."
 weight = 0
-sourceDigest = "a30b0c62e5e1f5363d9cc5500b99f3386129e79b789fc7589d79ec432964c268"
+sourceDigest = "7250bd2fd44d35331ca76223a4a70a52f8dc98a6f34d0aa46726d31b435f4429"
 +++
 
 Créez un PDF en trois étapes : configurez l’environnement, décrivez le contenu, puis demandez une sortie.
@@ -15,7 +15,7 @@ Créez un PDF en trois étapes : configurez l’environnement, décrivez le cont
 Utilisez Node.js 20 ou ultérieur. Installez la version fixe ci-dessous, enregistrez cet exemple complet dans `first-pdf.cjs`, puis lancez `node first-pdf.cjs`.
 
 ```sh
-npm install pdfmake@0.3.15
+npm install pdfmake@0.3.16
 ```
 
 ```js

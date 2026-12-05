@@ -147,3 +147,25 @@ var docDefinition: TDocumentDefinitions = {
   ]
 };
 ```
+
+## Ausrichtung, Trennzeichen und Seitenumbrüche
+
+Setze `alignment` am Listencontainer, um Text und Marker gemeinsam auszurichten. Eine nummerierte Liste akzeptiert `separator` als Suffix-Zeichenfolge oder zweiteiliges Präfix-/Suffix-Array einschließlich Leerzeichen. In **0.3.16** folgen Marker zentrierten oder rechtsbündigen Einträgen, bleiben bei Seitenumbrüchen bei ihrem Text und erhalten Trennzeichen mit Leerzeichen.
+
+**JavaScript**
+
+```js
+var dd = {
+  content: [{ alignment: 'right', separator: ['Item ', '. '], ol: ['First item', 'Second item'] }]
+};
+```
+
+**TypeScript**
+
+```ts
+import type { TDocumentDefinitions } from "pdfmake/interfaces";
+
+var dd: TDocumentDefinitions = {
+  content: [{ alignment: 'right', separator: ['Item ', '. '], ol: ['First item', 'Second item'] }]
+};
+```

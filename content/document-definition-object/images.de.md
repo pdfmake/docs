@@ -3,7 +3,7 @@ title = "Bilder"
 description = "Bette PNG- und JPEG-Bilder über Data-URLs, benannte Ressourcen, Dateien oder freigegebene externe URLs ein."
 weight = 2100
 alwaysopen = true
-sourceDigest = "d64a5d7d52e1a936b1f840f74fc7cf079f6c6bb43f3ed8d89595c9f9e9773a0c"
+sourceDigest = "1841bcdd8c4ac0ad1b7ca9ec9342f9dbe9a72477b926428d3509f6e19aef1e90"
 +++
 
 ## Eingebettete PNG- oder JPEG-Daten wiederverwenden
@@ -79,3 +79,7 @@ Neue Downloads werden standardmäßig pro Dokument gespeichert. `cache: true` le
 Konfiguration und Sicherheit erklärt [URL-Ressourcen zwischenspeichern](/docs/0.3/de/getting-started/server-side/methods/#url-resource-caching).
 
 Ab **0.3.16** können Schriften, Bilder, Anhänge und eingebettete Dateien [registrierte URL-Protokolle](/docs/0.3/de/getting-started/server-side/methods/#url-protocols) verwenden und teilen das [Downloadlimit pro Dokument](/docs/0.3/de/getting-started/server-side/methods/#url-resource-concurrency).
+
+## Bilder wiederverwenden
+
+Seit **0.3.15** werden identische Base64- und Binärbilder dedupliziert, um die PDF-Größe zu reduzieren. Verwende zur Übersicht denselben Schlüssel im `images`-Wörterbuch. Diese PDF-Bildwiederverwendung ist vom Netzwerk-Ressourcen-Cache getrennt; siehe [Ressourcensicherheit](/docs/0.3/de/guides/resource-security/).

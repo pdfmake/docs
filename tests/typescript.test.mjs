@@ -19,7 +19,7 @@ test('the authored TypeScript Node ESM and browser examples with native declarat
       const program = ts.createProgram([file], { strict: true, noEmit: true, skipLibCheck: false,
         target: ts.ScriptTarget.ES2022, esModuleInterop: true,
         baseUrl: root, paths: {
-          pdfmake: ['tooling/pdfmake-types/types/index.d.ts'],
+          pdfmake: [index === 0 ? 'tooling/pdfmake-types/types/index.d.mts' : 'tooling/pdfmake-types/types/index.d.ts'],
           'pdfmake/interfaces': ['tooling/pdfmake-types/interfaces.d.ts'],
           'pdfmake/interfaces.js': ['tooling/pdfmake-types/interfaces.d.ts'],
           'pdfmake/build/*': ['tooling/pdfmake-types/build/*']

@@ -56,3 +56,16 @@ Markdown. New document examples must pass the browser TypeScript checker; avoid
 inline editors isolated, cancel workers on navigation and preserve independent
 language drafts. Environment-dependent examples must not pretend to execute Node
 or access private files in browser previews.
+
+## Keeping version and agent guidance current
+
+Before a version update, compare the library CHANGELOG, package exports and public
+methods against the API reference and affected chapters. Cover new public APIs in
+all supported languages with their minimum release and runnable JS/TS examples
+where feasible. Distinguish the published 0.3.16 CommonJS package from the upstream
+development Rolldown build with native ESM and a CJS bridge. Bundled declarations,
+preflight and this MCP server remain local contribution features until released.
+The engine's Node source entry is src/pdfmake.js; shared configuration is in
+src/base.js. Vitest imports source modules; js/ and build/ contain generated bundles.
+Regenerate docs-index, portable Markdown, llms.txt, llms-full.txt and MCP data after
+content edits, and validate language parity and native type entry-point coverage.

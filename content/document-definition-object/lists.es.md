@@ -1,5 +1,5 @@
 +++
-sourceDigest = "5a9a9e5b03459677b99b2dbeeb26d15d6298dfb3e0c88a8c5e2b43ed48383e8f"
+sourceDigest = "ef0cc0beabb0b1f6d97549d0aaa08376ffd7afd6d6befc05c3be85f746f05cc7"
 title = "Listas"
 description = "Configura listas en pdfmake 0.3 con ejemplos, opciones y notas de uso."
 weight = 2040
@@ -73,5 +73,15 @@ var docDefinition = {
       ]
     },
   ]
+};
+```
+
+## Alineación, separadores y paginación
+
+Define `alignment` en el contenedor de la lista para alinear texto y marcadores juntos. Una lista numerada acepta `separator` como sufijo de texto o un array prefijo/sufijo de dos elementos, incluidos espacios. En **0.3.16**, los marcadores siguen a los elementos centrados o alineados a la derecha, permanecen con su texto en los saltos de página y conservan separadores con espacios.
+
+```js
+var dd = {
+  content: [{ alignment: 'right', separator: ['Item ', '. '], ol: ['First item', 'Second item'] }]
 };
 ```

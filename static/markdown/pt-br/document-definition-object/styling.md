@@ -112,6 +112,7 @@ Estilos nomeados com `extends` estão disponíveis desde a versão **0.3.3**. A 
 | `color`, `background` | Nome de cor ou string hexadecimal | Cor do texto e fundo do texto |
 | `characterSpacing` | Número, em pontos | Espaçamento adicional entre caracteres |
 | `wordBreak` | `'normal'` (padrão), `'break-all'` | Comportamento da quebra de linha |
+| `noWrap` | boolean | Suprimir quebras automáticas; um `\n` explícito ainda inicia uma nova linha. |
 | `fontFeatures` | Array de strings | Recursos tipográficos específicos da fonte |
 | `style` | String ou array de strings | Estilos nomeados a aplicar |
 | `markerColor` | Cor | Cor do marcador da lista |
@@ -151,4 +152,56 @@ Use os nomes de campos documentados pelo pdfmake. Não há cascata CSS, seletor 
 
 ## lineHeightMode
 
-Base da altura de linha: `fontHeight` (padrão) ou `css` (desenvolvimento original); o modo CSS usa `fontSize × lineHeight` quando a altura é explícita.
+Desde **0.3.16**, `lineHeightMode` controla uma `lineHeight` definida explicitamente. O padrão `fontHeight` multiplica a altura natural da fonte por `lineHeight`. O modo `css` usa `fontSize × lineHeight` e centraliza verticalmente o texto na caixa da linha. Sem uma `lineHeight` explícita, são usadas as métricas naturais da fonte.
+
+**JavaScript**
+
+```js
+var dd = {
+  content: [
+    { text: 'Natural font height', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'fontHeight' },
+    { text: 'CSS line box', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'css' }
+  ]
+};
+```
+
+**TypeScript**
+
+```ts
+import type { TDocumentDefinitions } from "pdfmake/interfaces";
+
+var dd: TDocumentDefinitions = {
+  content: [
+    { text: 'Natural font height', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'fontHeight' },
+    { text: 'CSS line box', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'css' }
+  ]
+};
+```
+
+## Quebras de linha e Unicode
+
+Desde **0.3.16**, quebras normais seguem Unicode 18.0.0 (UAX #14), inclusive entre fragmentos com estilos diferentes. `noWrap: true` suprime quebras automáticas, mas preserva as explícitas. `wordBreak: 'break-all'` corta nos limites de pontos de código Unicode e trata CRLF como uma única quebra explícita. A fonte ainda precisa conter os glifos necessários.
+
+**JavaScript**
+
+```js
+var dd = {
+  content: [
+    { text: 'First line\nSecond line', noWrap: true },
+    { columns: [{ width: 140, text: 'LongUnbrokenIdentifier0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', wordBreak: 'break-all' }] }
+  ]
+};
+```
+
+**TypeScript**
+
+```ts
+import type { TDocumentDefinitions } from "pdfmake/interfaces";
+
+var dd: TDocumentDefinitions = {
+  content: [
+    { text: 'First line\nSecond line', noWrap: true },
+    { columns: [{ width: 140, text: 'LongUnbrokenIdentifier0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', wordBreak: 'break-all' }] }
+  ]
+};
+```

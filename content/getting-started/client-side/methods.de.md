@@ -2,7 +2,7 @@
 title = "Ausgabemethoden im Browser"
 description = "Lade PDFs herunter, öffne, drucke oder erhalte PDF-Bytes und Blobs mit Promise-basierten Browsermethoden in pdfmake 0.3."
 weight = 11
-sourceDigest = "f69f5556c2e28d9323b3138c4731cca34aab6db68eb30a591f8dbcd51c05d4a9"
+sourceDigest = "60bd493ddbd24aa5c810aa17f9ae5d32a759107238237428472364c4f57d8db7"
 +++
 
 ## Dokument erstellen
@@ -104,7 +104,7 @@ pdfMake.createPdf(docDefinition).download();
 
 ## Gleichzeitige URL-Downloads {#url-resource-concurrency}
 
-Upstream-Entwicklungs-API für **0.3.16**; in der festgelegten Playground-Laufzeit 0.3.15 nicht verfügbar.
+Verfügbar seit **0.3.16**.
 
 `setUrlResourceConcurrency(concurrency)` begrenzt gleichzeitige Downloads pro Dokument für Schriften, Bilder, Anhänge und eingebettete Dateien. Das erforderliche Argument muss eine positive ganze Zahl sein; der Standard ist `5`. Änderungen gelten für spätere `createPdf()`-Aufrufe.
 
@@ -114,7 +114,7 @@ pdfMake.setUrlResourceConcurrency(3);
 
 ## URL-Protokolle {#url-protocols}
 
-Upstream-Entwicklungs-API für **0.3.16**; in der festgelegten Playground-Laufzeit 0.3.15 nicht verfügbar.
+Verfügbar seit **0.3.16**.
 
 `registerUrlProtocol(protocol, handler)` registriert oder ersetzt ein URL-Schema; `unregisterUrlProtocol(protocol)` entfernt es und leert dessen gemeinsamen Cache. HTTP und HTTPS sind anfangs registriert. Schemanamen sind unabhängig von Groß- und Kleinschreibung und erlauben einen abschließenden Doppelpunkt. Ohne Handler wird Fetch verwendet; im Browser unterstützt das auch Schemas wie `blob`.
 

@@ -3,7 +3,7 @@ title = "Tableaux"
 description = "Créez des tableaux avec des lignes cohérentes, des en-têtes répétés, des bordures personnalisées, des largeurs et des cellules fusionnées."
 weight = 2030
 alwaysopen = true
-sourceDigest = "d6d44c5f7171c788c3abf760326cb58beca47509793b83379def46105f9e26ab"
+sourceDigest = "19909d39394559b32219eb1a27e96ad303b85108c6463385496a7d2baa2dbffa"
 +++
 
 ## Commencer par des lignes et un en-tête répété
@@ -126,3 +126,7 @@ Vérifiez `body` avant de modifier les bordures ou les largeurs : il doit conten
 ## Garder les lignes ensemble
 
 Dans `table`, `dontBreakRows: true` conserve une ligne entière si elle tient et `keepWithHeaderRows` garde ce nombre de lignes de contenu avec `headerRows`. Un groupe tenant sur une nouvelle page y passe intégralement. Les en-têtes répétés réduisent l’espace disponible. Pour les lignes ou groupes trop grands, [Débordement des blocs insécables](/docs/0.3/fr/options/#unbreakable-overflow) contrôle l’assouplissement possible ou le rejet ; les en-têtes répétés doivent toujours tenir ensemble sur une page.
+
+## Fusions et largeur disponible
+
+Dans le moteur actuel **0.3.16**, le texte long d’un `colSpan` couvrant toute la largeur revient à la ligne sans élargir inutilement les colonnes `auto` combinées avec `*`. Avec `dontBreakRows`, les lignes reliées par `rowSpan` restent ensemble si le groupe tient. Les groupes trop grands suivent le [comportement de débordement configuré](/docs/0.3/fr/options/#unbreakable-overflow).

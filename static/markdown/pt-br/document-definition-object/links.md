@@ -65,3 +65,25 @@ var dd: TDocumentDefinitions = {
 - `link` (`string`) - URL de um site externo
 - `linkToPage` (`number`) - link para um número de página
 - `linkToDestination` (`string`) - link para um destino no documento
+
+## Hiperlinks Unicode
+
+Desde **0.3.16**, `link` normaliza domínios internacionalizados e caminhos URL Unicode para URLs ASCII compatíveis com PDF, preservando escapes percentuais existentes. O rótulo exibido não muda; rótulos Unicode ainda exigem uma fonte adequada. Uma anotação de link não baixa seu destino como recurso do documento.
+
+**JavaScript**
+
+```js
+var dd = {
+  content: [{ text: 'Unicode URL', link: 'https://č.example.com/ΕΛΛΗΝΙΚΑ?search=字#😀' }]
+};
+```
+
+**TypeScript**
+
+```ts
+import type { TDocumentDefinitions } from "pdfmake/interfaces";
+
+var dd: TDocumentDefinitions = {
+  content: [{ text: 'Unicode URL', link: 'https://č.example.com/ΕΛΛΗΝΙΚΑ?search=字#😀' }]
+};
+```

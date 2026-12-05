@@ -11,7 +11,7 @@ La biblioteca y este sitio tienen repositorios independientes:
 - [bpampuch/pdfmake](https://github.com/bpampuch/pdfmake): motor, paquetes, pruebas y ejemplos.
 - [pdfmake/docs](https://github.com/pdfmake/docs): sitio de desarrollo versionado y herramientas de documentación.
 
-La entrada de Node de la biblioteca es `src/index.js`; la configuración común está en `src/base.js`. La integración del navegador se encuentra en `src/browser-extensions/`. `Printer` prepara recursos y crea la salida de PDFKit. `DocPreprocessor` normaliza nodos, `DocMeasure` y `TextInlines` los miden, `LayoutBuilder` y `TableProcessor` los paginan y `Renderer` escribe las instrucciones de dibujo de PDFKit.
+La entrada de Node de la biblioteca es `src/pdfmake.js`; la configuración común está en `src/base.js`. La integración del navegador se encuentra en `src/browser-extensions/`. `Printer` prepara recursos y crea la salida de PDFKit. `DocPreprocessor` normaliza nodos, `DocMeasure` y `TextInlines` los miden, `LayoutBuilder` y `TableProcessor` los paginan y `Renderer` escribe las instrucciones de dibujo de PDFKit.
 
 ## Validar cambios del motor
 
@@ -22,7 +22,7 @@ npm run build:examples
 npm run test:package
 ```
 
-`npm test` genera los artefactos de Node y del navegador y luego ejecuta Mocha y ESLint. Las pruebas unitarias importan `js/` compilado, así que vuelve a compilar después de editar `src/`. No edites `js/` ni `build/` directamente. La nueva prueba de humo del paquete instala el tarball real en un consumidor temporal con dependencias de producción y luego prueba la salida de Node y ambos paquetes para navegador. No sustituye las pruebas en navegadores reales.
+`npm test` comprueba el contrato de validación generado, crea bundles Node ESM/CJS nativos y UMD para navegador con Rolldown y ejecuta Vitest y ESLint. Las pruebas unitarias y de integración importan directamente los módulos fuente; usa `npm run test:src` para comprobaciones específicas. Las pruebas de bundles de navegador requieren una compilación previa. No edites directamente `js/` ni `build/`. Las pruebas del paquete verifican imports reales CommonJS, ESM nativos y de navegador, incluido el singleton compartido, usando el archivo del paquete real. Complementan las pruebas en un navegador real.
 
 Al optimizar, conserva el texto, las métricas de fuentes, la herencia de estilos y la paginación. Añade una prueba de regresión para un caso límite y, cuando sea posible, compara con el comportamiento anterior. Mantén los benchmarks de rendimiento separados de las comprobaciones de corrección.
 

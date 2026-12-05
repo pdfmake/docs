@@ -3,14 +3,14 @@ title = "SVGs"
 description = "Binde SVG-Inhalte in pdfmake 0.3 als Text oder SVGElement ein und skaliere sie proportional oder passend in ein Rechteck."
 weight = 2110
 alwaysopen = true
-sourceDigest = "1370a9ae1ce49896f1ce3301d0947639f4e5fd7225b9babd15b140e19eed060a"
+sourceDigest = "1ef2cf7954497fffc335ba259c0bba83d31a99826cb79798d805ec1418b322e3"
 +++
 
 SVGs ähneln [Bildern](/docs/0.3/de/document-definition-object/images/), derzeit können sie jedoch weder über eine Datei eingebunden noch aus einem Wörterbuch wiederverwendet werden.
 
 {{% alert theme="warning" %}}Der SVG-Knoten erwartet einen gültigen SVG-Wert. Ist der Wert ungültig oder leer, wird ein Fehler ausgelöst.{{% /alert %}}
 
-Für die Umwandlung von SVG in ein PDF-Dokument wird die Bibliothek [SVG-to-PDFKit](https://github.com/alafr/SVG-to-PDFKit) verwendet.
+Für die Umwandlung von SVG in ein PDF-Dokument wird die Bibliothek [`@pdfmake/svg-to-pdfkit`](https://github.com/pdfmake/svg-to-pdfkit) verwendet.
 
 Der Wert des Knotens `svg` kann eine Zeichenfolge oder ein `SVGElement`-Objekt sein (letzteres ist nur im Browser verfügbar).
 
@@ -54,3 +54,7 @@ var docDefinition = {
   ]
 };
 ```
+
+## SVG-Ressourcen und Fehler
+
+Aktuelle Versionen verwenden den gepflegten Fork `@pdfmake/svg-to-pdfkit`. Seit **0.3.15** führen ungültige oder fehlende eingebettete SVG-Bilder zu einer abgelehnten Generierung, statt still zu fehlen. Warte auf das Ausgabe-Promise und behandle den Fehler; Ressourcen- und Dateirichtlinien gelten weiterhin. Siehe [Diagnosen](/docs/0.3/de/guides/errors/).

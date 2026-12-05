@@ -2,7 +2,7 @@
 title = "Node.js-Schnellstart"
 description = "Erzeuge mit Node.js, pdfmake 0.3, Standardschriften und Promise-basierter Ausgabe eine vollständige PDF-Datei."
 weight = 12
-sourceDigest = "d2d4ad138e12a2185cac565e19ab53f194dbba872449069692c7fbea3f8fff22"
+sourceDigest = "8d0c19835dccce596896ed0f0fd06802fe4ab5278e3031f500ee199af6e7b5f3"
 +++
 
 ## Installieren
@@ -11,7 +11,7 @@ Verwende **Node.js 20.19 oder neuer**. Erstelle eine Anwendung und installiere p
 
 ```sh
 npm init -y
-npm install pdfmake@0.3.15
+npm install pdfmake@0.3.16
 ```
 
 Die genaue Version macht das Beispiel reproduzierbar. Prüfe die Versionshinweise und teste, bevor du ein neueres Patch-Release auswählst.

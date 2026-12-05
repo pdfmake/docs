@@ -56,3 +56,7 @@ The server can only read its bundled documentation corpus. It cannot render PDFs
 ## Suggested prompt
 
 > I use pdfmake 0.3.x in Node.js. Search the matching documentation before generating code. Use the Node singleton API, register fonts, configure synchronous resource policies, await output, and cite the page IDs used. Build a fresh document definition per request.
+
+## Version contract for agents
+
+Target the installed version, currently **0.3.16**, and Node >=20.19.0 for server examples. The [API reference](/docs/0.3/guides/api-reference/) distinguishes released APIs from local additions. The published package still has its existing CommonJS entry; the upstream development build uses Rolldown with native ESM and a CJS bridge sharing one singleton. Bundled native declarations and `validateDocument` in this contribution remain unreleased: do not assume the npm pin provides them. Use `NodeNext` for Node TypeScript, preserve environment-specific imports, and await Promise output. Preflight does not execute callbacks, decode resources or replace rendering. Use the paired JS/TS examples and [resource policies](/docs/0.3/guides/resource-security/) rather than older constructor/callback APIs.

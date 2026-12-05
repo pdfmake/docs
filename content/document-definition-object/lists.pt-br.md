@@ -3,7 +3,7 @@ title = "Listas"
 description = "Crie listas numeradas e com marcadores no pdfmake 0.3."
 weight = 2040
 alwaysopen = true
-sourceDigest = "5a9a9e5b03459677b99b2dbeeb26d15d6298dfb3e0c88a8c5e2b43ed48383e8f"
+sourceDigest = "ef0cc0beabb0b1f6d97549d0aaa08376ffd7afd6d6befc05c3be85f746f05cc7"
 +++
 
 O pdfmake oferece suporte a listas numeradas e com marcadores:
@@ -73,5 +73,15 @@ var docDefinition = {
       ]
     },
   ]
+};
+```
+
+## Alinhamento, separadores e paginação
+
+Defina `alignment` no contêiner da lista para alinhar texto e marcadores juntos. Uma lista numerada aceita `separator` como sufixo de texto ou array prefixo/sufixo com dois elementos, incluindo espaços. Em **0.3.16**, marcadores acompanham itens centralizados ou alinhados à direita, ficam com seu texto nas quebras de página e preservam separadores com espaços.
+
+```js
+var dd = {
+  content: [{ alignment: 'right', separator: ['Item ', '. '], ol: ['First item', 'Second item'] }]
 };
 ```

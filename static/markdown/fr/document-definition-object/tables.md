@@ -246,3 +246,7 @@ Vérifiez `body` avant de modifier les bordures ou les largeurs : il doit conten
 ## Garder les lignes ensemble
 
 Dans `table`, `dontBreakRows: true` conserve une ligne entière si elle tient et `keepWithHeaderRows` garde ce nombre de lignes de contenu avec `headerRows`. Un groupe tenant sur une nouvelle page y passe intégralement. Les en-têtes répétés réduisent l’espace disponible. Pour les lignes ou groupes trop grands, [Débordement des blocs insécables](/docs/0.3/fr/options/#unbreakable-overflow) contrôle l’assouplissement possible ou le rejet ; les en-têtes répétés doivent toujours tenir ensemble sur une page.
+
+## Fusions et largeur disponible
+
+Dans le moteur actuel **0.3.16**, le texte long d’un `colSpan` couvrant toute la largeur revient à la ligne sans élargir inutilement les colonnes `auto` combinées avec `*`. Avec `dontBreakRows`, les lignes reliées par `rowSpan` restent ensemble si le groupe tient. Les groupes trop grands suivent le [comportement de débordement configuré](/docs/0.3/fr/options/#unbreakable-overflow).

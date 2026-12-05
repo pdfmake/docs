@@ -54,6 +54,7 @@ short and acyclic so the result is easy to understand.
 | `color`, `background` | Color name or hex string | Text color and text background |
 | `characterSpacing` | Number, points | Additional spacing between characters |
 | `wordBreak` | `'normal'` (default), `'break-all'` | Wrapping behavior |
+| `noWrap` | boolean | Automatic wrapping is disabled; explicit `\n` still starts a new line. |
 | `fontFeatures` | String array | Font-specific typographic features |
 | `style` | String or string array | Named styles to apply |
 | `markerColor` | Color | Bullet marker color |
@@ -86,4 +87,26 @@ See [fonts](/docs/0.3/fonts/) for variant registration and character coverage.
 
 ## lineHeightMode
 
-Line-height basis: `fontHeight` (default) or `css` (upstream development); CSS mode uses `fontSize × lineHeight` when lineHeight is explicit.
+Since **0.3.16**, `lineHeightMode` controls an explicitly set `lineHeight`. The default `fontHeight` multiplies the natural font height by `lineHeight`. The `css` mode uses `fontSize × lineHeight` and vertically centers the text in the line box. Without an explicit `lineHeight`, natural font metrics are used.
+
+```js
+var dd = {
+  content: [
+    { text: 'Natural font height', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'fontHeight' },
+    { text: 'CSS line box', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'css' }
+  ]
+};
+```
+
+## Wrapping and Unicode
+
+Since **0.3.16**, normal line breaking follows Unicode 18.0.0 (UAX #14), including boundaries across styled inline fragments. `noWrap: true` suppresses automatic wrapping but preserves explicit line breaks. `wordBreak: 'break-all'` uses Unicode code point boundaries and treats CRLF as one explicit break. Fonts must still contain the glyphs you need.
+
+```js
+var dd = {
+  content: [
+    { text: 'First line\nSecond line', noWrap: true },
+    { columns: [{ width: 140, text: 'LongUnbrokenIdentifier0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', wordBreak: 'break-all' }] }
+  ]
+};
+```

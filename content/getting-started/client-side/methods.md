@@ -103,7 +103,7 @@ pdfMake.createPdf(docDefinition).download();
 
 ## URL resource concurrency {#url-resource-concurrency}
 
-Upstream development API for **0.3.16**; unavailable in the pinned 0.3.15 playground runtime.
+Available since **0.3.16**.
 
 `setUrlResourceConcurrency(concurrency)` limits concurrent downloads per document for fonts, images, attachments and embedded files. The required argument must be a positive integer; the default is `5`. Changes affect subsequent `createPdf()` calls.
 
@@ -113,7 +113,7 @@ pdfMake.setUrlResourceConcurrency(3);
 
 ## URL protocols {#url-protocols}
 
-Upstream development API for **0.3.16**; unavailable in the pinned 0.3.15 playground runtime.
+Available since **0.3.16**.
 
 `registerUrlProtocol(protocol, handler)` registers or replaces a URL scheme; `unregisterUrlProtocol(protocol)` removes it and clears its shared cache. HTTP and HTTPS are registered initially. Scheme names are case-insensitive and accept a trailing colon. Omitting the handler uses Fetch; in browsers this also supports schemes such as `blob`.
 

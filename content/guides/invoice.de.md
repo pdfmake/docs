@@ -2,12 +2,12 @@
 title = "Rezept: Rechnung"
 description = "Erzeuge eine vollständige Rechnungs-PDF mit wiederverwendbaren Stilen, wiederholter Tabellenkopfzeile, Summen und Seitenzahlen."
 weight = 1
-sourceDigest = "5b32ba2dd0abb9304b4927b0b44f3b125d7d20a97ab603f0584ab0ae2d63831c"
+sourceDigest = "8d63938f531648490ca04f602b1dd5e73637b042cc5846d987b22ed8dc5a218c"
 +++
 
 ## Beispiel ausführen
 
-Installiere `pdfmake@0.3.15`, speichere den folgenden Inhalt als `invoice.cjs` und führe `node invoice.cjs` aus. Das Beispiel verwendet die Standardschrift Helvetica mit ASCII-Inhalt, um externe Ressourcen zu vermeiden. Für eine größere Sprachenabdeckung solltest du eingebettete Schriften verwenden.
+Installiere `pdfmake@0.3.16`, speichere den folgenden Inhalt als `invoice.cjs` und führe `node invoice.cjs` aus. Das Beispiel verwendet die Standardschrift Helvetica mit ASCII-Inhalt, um externe Ressourcen zu vermeiden. Für eine größere Sprachenabdeckung solltest du eingebettete Schriften verwenden.
 
 ```js
 // docs-test: invoice

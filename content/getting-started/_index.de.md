@@ -1,5 +1,5 @@
 +++
-sourceDigest = "9be7ead7b05b849e4f458b7362103f1ab83ebfbd26a18f846aab3caf91c47c08"
+sourceDigest = "3ddab9c54395c5648c48233a13165a98136ce0b7be8a711fcf1f6914edc57b24"
 title = "Einrichtung"
 description = "Installiere pdfmake 0.3 fÃ¼r Node.js oder den Browser und wÃ¤hle die passende Promise-basierte Ausgabe."
 weight = 10
@@ -20,14 +20,14 @@ Verwende die Dokumentation passend zur installierten Version (`npm ls pdfmake`).
 
 ## JavaScript und TypeScript
 
-Dieser Entwicklungszweig liefert eigene TypeScript-Deklarationen mit der Library aus und trennt Node- und Browser-APIs. Installiere für den lokal gepackten Zweig TypeScript ohne `@types/pdfmake`. Das veröffentlichte npm-Paket 0.3.15 benötigt weiterhin passende Community-Typen; die hier beschriebenen nativen Deklarationen und die Vorabvalidierung sind noch unveröffentlicht. Geprüft wird mit TypeScript 5.9.3.
+Dieser Entwicklungszweig liefert eigene TypeScript-Deklarationen mit der Library aus und trennt Node- und Browser-APIs. Installiere für den lokal gepackten Zweig TypeScript ohne `@types/pdfmake`. Das veröffentlichte npm-Paket 0.3.16 benötigt weiterhin passende Community-Typen; die hier beschriebenen nativen Deklarationen und die Vorabvalidierung sind noch unveröffentlicht. Geprüft wird mit TypeScript 5.9.3.
 
 ```sh
-npm install pdfmake@0.3.15
+npm install pdfmake@0.3.16
 npm install --save-dev typescript@~5.9.3
 ```
 
-Node.js: Speichere dies als `document.mts`. Mit `NodeNext` bildet der Compiler die tatsÃ¤chlichen Node-Imports ab. Eine CommonJS-Datei mit `.cts` kann stattdessen mit `import pdfmake = require("pdfmake")` beginnen. Verlasse dich nicht auf benannte Laufzeit-Imports.
+Node.js: Speichere das Beispiel als `document.mts`. Mit `NodeNext` folgt der Compiler den nativen ESM-Imports des Entwicklungs-Builds. Eine CommonJS-Datei `.cts` kann `import pdfmake = require("pdfmake")` verwenden. Beide Node-Einstiege teilen denselben Singleton. Das veröffentlichte Paket 0.3.16 nutzt weiterhin seinen bisherigen CommonJS-Einstieg; der neue bedingte native ESM-Build gehört zum Upstream-Entwicklungszweig.
 
 ```json
 {

@@ -246,3 +246,7 @@ Verifique `body` antes de alterar bordas ou larguras: ele deve conter arrays de 
 ## Manter as linhas juntas
 
 Dentro de `table`, `dontBreakRows: true` mantém cada linha junta quando couber e `keepWithHeaderRows` mantém esse número de linhas de conteúdo com `headerRows`. Um grupo que cabe em uma página nova passa inteiro para ela. Cabeçalhos repetidos reduzem o espaço disponível. Para linhas ou grupos grandes demais, [Excesso de blocos indivisíveis](/docs/0.3/pt-br/options/#unbreakable-overflow) controla o relaxamento permitido ou a rejeição; cabeçalhos repetidos sempre devem caber juntos em uma página.
+
+## Extensões e largura disponível
+
+Na diagramação atual **0.3.16**, texto longo em um `colSpan` de largura total quebra sem alargar desnecessariamente colunas `auto` combinadas com `*`. Com `dontBreakRows`, linhas conectadas por `rowSpan` ficam juntas quando o grupo cabe. Grupos grandes demais seguem o [comportamento de excesso configurado](/docs/0.3/pt-br/options/#unbreakable-overflow).

@@ -2,7 +2,7 @@
 title = "Métodos de saída no Node.js"
 description = "Referência de createPdf, Buffer, base64, gravação de arquivos, streams e políticas de acesso a recursos no pdfmake 0.3."
 weight = 12
-sourceDigest = "14fe2c5c6678f215704170d8fb9d4c48cc2b4e79f68e0c221b0f901e5c7b3dfa"
+sourceDigest = "5168dc537038c0ee2ff107df770a7d263985387514bdff4682b85afddea5b534"
 +++
 
 ## Crie um documento
@@ -113,7 +113,7 @@ pdfmake.createPdf(docDefinition).write('document.pdf');
 
 ## Downloads URL simultâneos {#url-resource-concurrency}
 
-API de desenvolvimento original para **0.3.16**; indisponível no mecanismo 0.3.15 fixado no playground.
+Disponível desde **0.3.16**.
 
 `setUrlResourceConcurrency(concurrency)` limita downloads simultâneos por documento para fontes, imagens, anexos e arquivos incorporados. O argumento obrigatório deve ser um inteiro positivo; o padrão é `5`. As alterações afetam chamadas posteriores de `createPdf()`.
 
@@ -123,7 +123,7 @@ pdfmake.setUrlResourceConcurrency(3);
 
 ## Protocolos URL {#url-protocols}
 
-API de desenvolvimento original para **0.3.16**; indisponível no mecanismo 0.3.15 fixado no playground.
+Disponível desde **0.3.16**.
 
 `registerUrlProtocol(protocol, handler)` registra ou substitui um esquema URL; `unregisterUrlProtocol(protocol)` o remove e limpa seu cache compartilhado. HTTP e HTTPS são registrados inicialmente. Os nomes não diferenciam maiúsculas e aceitam dois-pontos finais. Sem um manipulador, usa Fetch; no navegador isso também permite esquemas como `blob`.
 

@@ -2,7 +2,7 @@
 title = "Visão geral da API"
 description = "Consulte os métodos de configuração, as opções de renderização e as funções de saída das APIs Node.js e navegador do pdfmake 0.3."
 weight = 2
-sourceDigest = "f1491a6775394bd4e30fc8da29d4972607400a030e766c3e7acd329137b35166"
+sourceDigest = "444efb266262a3b8e8cd030b29e09b758dff7e4bb1ac308e75ff311b5a06aabd"
 +++
 
 ## Configure uma vez, renderize várias vezes
@@ -22,6 +22,12 @@ Ambas as entradas expõem um singleton. Configure fontes, políticas e layouts n
 | `setLocalAccessPolicy(callback)` | Node, desde 0.3.8 | Permite recursos locais somente quando o callback retorna `true` de forma síncrona |
 | `addVirtualFileSystem(vfs)` | Navegador | Adiciona dados de fontes/recursos em base64 ao sistema de arquivos virtual |
 | `addFontContainer(container)` | Navegador | Registra um contêiner de fontes empacotado |
+| `setUrlResourceCaching(enabled)` | Ambos, desde 0.3.14 | Configurar gravações no cache URL compartilhado; desativadas por padrão. Leituras compartilhadas continuam possíveis. |
+| `clearUrlResourceCache()` | Ambos, desde 0.3.14 | Remover entre gerações entradas compartilhadas dos esquemas URL registrados atualmente. |
+| `setUrlResourceConcurrency(concurrency)` | Ambos, desde 0.3.16 | Inteiro positivo como limite de downloads por documento; padrão `5`. |
+| `registerUrlProtocol(protocol, handler?)` | Ambos, desde 0.3.16 | Registrar ou substituir um esquema URL; sem manipulador, usar Fetch. |
+| `unregisterUrlProtocol(protocol)` | Ambos, desde 0.3.16 | Remover um manipulador de esquema e limpar seu cache compartilhado. |
+| `validateDocument(input, options?)` | branch local, não publicado | Diagnósticos estáticos sem alterações; não executa callbacks nem acessa recursos. |
 
 ## Renderize
 

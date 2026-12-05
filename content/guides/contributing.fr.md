@@ -2,7 +2,7 @@
 title = "Contribuer et architecture du code source"
 description = "Parcourez le pipeline de rendu pdfmake, ajoutez des tests de régression ciblés et validez localement vos contributions à la bibliothèque ou à la documentation."
 weight = 7
-sourceDigest = "ca6cb5430de16efbb426ec56f526fac9bd29bebd50ca1a5c9f971b896f29363b"
+sourceDigest = "3eddbcfd5bcd7d0100832822a11fd1d81233518de390c50cd9b745650706457e"
 +++
 
 ## Plan du code source
@@ -12,7 +12,7 @@ La bibliothèque et ce site sont hébergés dans des dépôts distincts :
 - [bpampuch/pdfmake](https://github.com/bpampuch/pdfmake) : moteur, bundles, tests et exemples.
 - [pdfmake/docs](https://github.com/pdfmake/docs) : ce site de documentation versionné et ses outils.
 
-Le point d’entrée Node de la bibliothèque est `src/index.js` ; la configuration commune se trouve dans `src/base.js`. L’intégration navigateur se trouve dans `src/browser-extensions/`. `Printer` prépare les ressources et crée la sortie PDFKit. `DocPreprocessor` normalise les nœuds, `DocMeasure` et `TextInlines` les mesurent, `LayoutBuilder` et `TableProcessor` gèrent la pagination, et `Renderer` écrit les instructions de dessin PDFKit.
+Le point d’entrée Node de la bibliothèque est `src/pdfmake.js` ; la configuration commune se trouve dans `src/base.js`. L’intégration navigateur se trouve dans `src/browser-extensions/`. `Printer` prépare les ressources et crée la sortie PDFKit. `DocPreprocessor` normalise les nœuds, `DocMeasure` et `TextInlines` les mesurent, `LayoutBuilder` et `TableProcessor` gèrent la pagination, et `Renderer` écrit les instructions de dessin PDFKit.
 
 ## Valider les changements du moteur
 
@@ -23,7 +23,7 @@ npm run build:examples
 npm run test:package
 ```
 
-`npm test` construit les artefacts Node et navigateur générés, puis exécute Mocha et ESLint. Les tests unitaires importent le dossier compilé `js/` : reconstruisez-le après toute modification de `src/`. Ne modifiez pas directement `js/` ou `build/`. Le nouveau test de fumée du paquet installe l’archive réelle dans un consommateur temporaire avec les dépendances de production, puis teste la sortie Node et les deux bundles navigateur. Il ne remplace pas les tests dans de vrais navigateurs.
+`npm test` vérifie le contrat de validation généré, construit les bundles Node ESM/CJS natifs et navigateur UMD avec Rolldown, puis exécute Vitest et ESLint. Les tests unitaires et d’intégration importent directement les modules sources ; utilisez `npm run test:src` pour les vérifications ciblées. Les tests des bundles navigateur exigent une compilation préalable. Ne modifiez pas directement `js/` ou `build/`. Les tests du paquet vérifient les véritables imports CommonJS, ESM natifs et navigateur, y compris le singleton partagé, à partir de l’archive réelle. Ils complètent les tests dans un véritable navigateur.
 
 Lors d’une optimisation, préservez le texte, les métriques de police, l’héritage des styles et la pagination. Ajoutez un test de régression pour le cas limite et, si possible, une comparaison avec le comportement précédent. Gardez les benchmarks de performance séparés des contrôles de correction.
 

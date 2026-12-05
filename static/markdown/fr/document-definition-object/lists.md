@@ -147,3 +147,25 @@ var docDefinition: TDocumentDefinitions = {
   ]
 };
 ```
+
+## Alignement, séparateurs et pagination
+
+Définissez `alignment` sur le conteneur de liste pour aligner ensemble texte et marqueurs. Une liste numérotée accepte `separator` comme suffixe textuel ou tableau préfixe/suffixe à deux éléments, espaces compris. Dans **0.3.16**, les marqueurs suivent les éléments centrés ou alignés à droite, restent avec leur texte aux changements de page et préservent les séparateurs contenant des espaces.
+
+**JavaScript**
+
+```js
+var dd = {
+  content: [{ alignment: 'right', separator: ['Item ', '. '], ol: ['First item', 'Second item'] }]
+};
+```
+
+**TypeScript**
+
+```ts
+import type { TDocumentDefinitions } from "pdfmake/interfaces";
+
+var dd: TDocumentDefinitions = {
+  content: [{ alignment: 'right', separator: ['Item ', '. '], ol: ['First item', 'Second item'] }]
+};
+```

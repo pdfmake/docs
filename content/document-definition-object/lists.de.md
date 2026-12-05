@@ -3,7 +3,7 @@ title = "Listen"
 description = "Erstelle nummerierte und Aufzählungslisten in pdfmake 0.3 und passe Farben und Aufzählungszeichen an."
 weight = 2040
 alwaysopen = true
-sourceDigest = "5a9a9e5b03459677b99b2dbeeb26d15d6298dfb3e0c88a8c5e2b43ed48383e8f"
+sourceDigest = "ef0cc0beabb0b1f6d97549d0aaa08376ffd7afd6d6befc05c3be85f746f05cc7"
 +++
 
 pdfmake unterstützt sowohl nummerierte Listen als auch Aufzählungslisten:
@@ -73,5 +73,15 @@ var docDefinition = {
       ]
     },
   ]
+};
+```
+
+## Ausrichtung, Trennzeichen und Seitenumbrüche
+
+Setze `alignment` am Listencontainer, um Text und Marker gemeinsam auszurichten. Eine nummerierte Liste akzeptiert `separator` als Suffix-Zeichenfolge oder zweiteiliges Präfix-/Suffix-Array einschließlich Leerzeichen. In **0.3.16** folgen Marker zentrierten oder rechtsbündigen Einträgen, bleiben bei Seitenumbrüchen bei ihrem Text und erhalten Trennzeichen mit Leerzeichen.
+
+```js
+var dd = {
+  content: [{ alignment: 'right', separator: ['Item ', '. '], ol: ['First item', 'Second item'] }]
 };
 ```

@@ -153,3 +153,7 @@ Las nuevas descargas se guardan por documento de forma predeterminada. `cache: t
 Consulta [Caché de recursos URL](/docs/0.3/es/getting-started/server-side/methods/#url-resource-caching) para conocer su configuración y seguridad.
 
 A partir de **0.3.16**, fuentes, imágenes, adjuntos y archivos incrustados pueden usar [protocolos URL registrados](/docs/0.3/es/getting-started/server-side/methods/#url-protocols) y comparten el [límite de descarga por documento](/docs/0.3/es/getting-started/server-side/methods/#url-resource-concurrency).
+
+## Reutilización de imágenes
+
+Desde **0.3.15**, las imágenes base64 y binarias idénticas se deduplican para reducir el tamaño del PDF. Reutiliza una clave del diccionario `images` para mayor claridad. Esta reutilización dentro del PDF es independiente de la caché de red; consulta [Seguridad de recursos](/docs/0.3/es/guides/resource-security/).

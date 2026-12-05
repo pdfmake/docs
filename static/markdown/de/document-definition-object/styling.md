@@ -112,6 +112,7 @@ Benannte Stile unterstützen `extends` seit **0.3.3**. Die Eigenschaft akzeptier
 | `color`, `background` | Farbname oder Hex-Zeichenfolge | Textfarbe und Texthintergrund |
 | `characterSpacing` | Zahl, Punkte | Zusätzlicher Abstand zwischen Zeichen |
 | `wordBreak` | `'normal'` (Standard), `'break-all'` | Verhalten beim Zeilenumbruch |
+| `noWrap` | boolean | Automatische Umbrüche unterdrücken; ein explizites `\n` beginnt weiterhin eine neue Zeile. |
 | `fontFeatures` | Array mit Zeichenfolgen | Schriftartspezifische typografische Merkmale |
 | `style` | Zeichenfolge oder Array mit Zeichenfolgen | Anzuwendende benannte Stile |
 | `markerColor` | Farbe | Farbe des Aufzählungszeichens |
@@ -151,4 +152,56 @@ Verwende die dokumentierten Feldnamen von pdfmake. Es gibt weder CSS-Kaskade noc
 
 ## lineHeightMode
 
-Basis der Zeilenhöhe: `fontHeight` (Standard) oder `css` (Upstream-Entwicklung); der CSS-Modus verwendet bei expliziter Zeilenhöhe `fontSize × lineHeight`.
+Seit **0.3.16** steuert `lineHeightMode` eine ausdrücklich gesetzte `lineHeight`. Der Standard `fontHeight` multipliziert die natürliche Schrifthöhe mit `lineHeight`. Der Modus `css` verwendet `fontSize × lineHeight` und zentriert den Text vertikal im Zeilenrahmen. Ohne ausdrücklich gesetzte `lineHeight` gelten die natürlichen Schriftmetriken.
+
+**JavaScript**
+
+```js
+var dd = {
+  content: [
+    { text: 'Natural font height', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'fontHeight' },
+    { text: 'CSS line box', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'css' }
+  ]
+};
+```
+
+**TypeScript**
+
+```ts
+import type { TDocumentDefinitions } from "pdfmake/interfaces";
+
+var dd: TDocumentDefinitions = {
+  content: [
+    { text: 'Natural font height', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'fontHeight' },
+    { text: 'CSS line box', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'css' }
+  ]
+};
+```
+
+## Zeilenumbrüche und Unicode
+
+Seit **0.3.16** folgt der normale Zeilenumbruch Unicode 18.0.0 (UAX #14), auch über Grenzen unterschiedlich formatierter Inline-Fragmente hinweg. `noWrap: true` unterdrückt automatische Umbrüche, erhält aber explizite Zeilenumbrüche. `wordBreak: 'break-all'` trennt an Unicode-Codepunktgrenzen und behandelt CRLF als einen expliziten Umbruch. Die Schrift muss die benötigten Zeichen weiterhin enthalten.
+
+**JavaScript**
+
+```js
+var dd = {
+  content: [
+    { text: 'First line\nSecond line', noWrap: true },
+    { columns: [{ width: 140, text: 'LongUnbrokenIdentifier0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', wordBreak: 'break-all' }] }
+  ]
+};
+```
+
+**TypeScript**
+
+```ts
+import type { TDocumentDefinitions } from "pdfmake/interfaces";
+
+var dd: TDocumentDefinitions = {
+  content: [
+    { text: 'First line\nSecond line', noWrap: true },
+    { columns: [{ width: 140, text: 'LongUnbrokenIdentifier0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', wordBreak: 'break-all' }] }
+  ]
+};
+```

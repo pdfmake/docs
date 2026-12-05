@@ -2,14 +2,14 @@
 title = "SVGs"
 description = "Adicione conteúdo vetorial SVG aos documentos pdfmake 0.3 e controle suas dimensões e escala."
 weight = 2110
-sourceDigest = "1370a9ae1ce49896f1ce3301d0947639f4e5fd7225b9babd15b140e19eed060a"
+sourceDigest = "1ef2cf7954497fffc335ba259c0bba83d31a99826cb79798d805ec1418b322e3"
 +++
 
 SVGs são muito parecidos com [imagens](/docs/0.3/pt-br/document-definition-object/images/), mas atualmente não é possível referenciar SVGs por arquivo nem reutilizá-los a partir de um dicionário.
 
 {{% alert theme="warning" %}}O nó SVG espera um valor SVG válido. Se o valor estiver vazio ou for inválido, será lançado um erro.{{% /alert %}}
 
-A biblioteca [SVG-to-PDFKit](https://github.com/alafr/SVG-to-PDFKit) é usada para transformar SVG em um documento PDF.
+A biblioteca [`@pdfmake/svg-to-pdfkit`](https://github.com/pdfmake/svg-to-pdfkit) é usada para transformar SVG em um documento PDF.
 
 O valor do nó `svg` pode ser uma string ou um objeto `SVGElement` (disponível somente no navegador).
 
@@ -53,3 +53,7 @@ var docDefinition = {
   ]
 };
 ```
+
+## Recursos SVG e erros
+
+As versões atuais usam o fork mantido `@pdfmake/svg-to-pdfkit`. Desde **0.3.15**, imagens incorporadas em SVG ausentes ou inválidas rejeitam a geração em vez de serem omitidas silenciosamente. Aguarde a promessa de saída e trate seu erro; as políticas de recursos e arquivos locais continuam aplicáveis. Consulte [Diagnósticos](/docs/0.3/pt-br/guides/errors/).

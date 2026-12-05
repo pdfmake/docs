@@ -1,5 +1,5 @@
 +++
-sourceDigest = "0d498d86013ab5ed586be239a14a0fa3e6727c6d8188189cbc163f7c30551498"
+sourceDigest = "440a51bfe14efd269d91b4b0069e3cc234e4b0e3e47c057ba79aeb4bb6e7573a"
 title = "Estilos"
 description = "Aplica estilos al texto con estilos con nombre, variantes de fuente, alineación, colores y herencia en pdfmake 0.3."
 weight = 2010
@@ -47,6 +47,7 @@ La propiedad `extends` para estilos con nombre está disponible desde la versió
 | `color`, `background` | Nombre de color o cadena hexadecimal | Color del texto y su fondo |
 | `characterSpacing` | Número, puntos | Espaciado adicional entre caracteres |
 | `wordBreak` | `'normal'` (predeterminado), `'break-all'` | Comportamiento de ajuste de línea |
+| `noWrap` | boolean | Suprimir los saltos automáticos; un `\n` explícito sigue iniciando una línea nueva. |
 | `fontFeatures` | Matriz de cadenas | Funciones tipográficas específicas de la fuente |
 | `style` | Cadena o matriz de cadenas | Estilos con nombre que se aplicarán |
 | `markerColor` | Color | Color de la viñeta |
@@ -74,4 +75,26 @@ Usa los nombres de campo documentados por pdfmake. No hay cascada CSS, selector 
 
 ## lineHeightMode
 
-Base de altura de línea: `fontHeight` (predeterminada) o `css` (desarrollo original); el modo CSS usa `fontSize × lineHeight` si la altura es explícita.
+Desde **0.3.16**, `lineHeightMode` controla una `lineHeight` definida explícitamente. El modo predeterminado `fontHeight` multiplica la altura natural de la fuente por `lineHeight`. El modo `css` usa `fontSize × lineHeight` y centra verticalmente el texto en la caja de línea. Sin una `lineHeight` explícita, se usan las métricas naturales de la fuente.
+
+```js
+var dd = {
+  content: [
+    { text: 'Natural font height', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'fontHeight' },
+    { text: 'CSS line box', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'css' }
+  ]
+};
+```
+
+## Saltos de línea y Unicode
+
+Desde **0.3.16**, los saltos normales siguen Unicode 18.0.0 (UAX #14), incluso entre fragmentos con estilos distintos. `noWrap: true` suprime los saltos automáticos pero conserva los explícitos. `wordBreak: 'break-all'` corta en límites de puntos de código Unicode y trata CRLF como un único salto explícito. La fuente debe seguir incluyendo los glifos necesarios.
+
+```js
+var dd = {
+  content: [
+    { text: 'First line\nSecond line', noWrap: true },
+    { columns: [{ width: 140, text: 'LongUnbrokenIdentifier0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', wordBreak: 'break-all' }] }
+  ]
+};
+```

@@ -140,3 +140,7 @@ See [errors and diagnostics](/docs/0.3/guides/errors/).
 ## Keep table rows together
 
 Inside `table`, `dontBreakRows: true` keeps a row together when it fits, and `keepWithHeaderRows` keeps that many body rows with `headerRows`. A group that fits a fresh page moves there intact. Repeated headers reduce available body space. For oversized rows or groups, [unbreakable overflow](/docs/0.3/options/#unbreakable-overflow) controls supported relaxation or rejection; repeated headers must always fit together on one page.
+
+## Spans and available width
+
+In current **0.3.16** layouts, long text in a full-width `colSpan` wraps without unnecessarily widening `auto` columns mixed with `*` columns. With `dontBreakRows`, rows connected by `rowSpan` stay together when the group fits. Oversized groups follow the configured [unbreakable overflow behavior](/docs/0.3/options/#unbreakable-overflow).

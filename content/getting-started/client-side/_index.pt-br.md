@@ -2,13 +2,13 @@
 title = "Início rápido no navegador"
 description = "Carregue o pdfmake 0.3 e seu bundle de fontes e, em seguida, baixe um PDF em resposta a uma ação do usuário."
 weight = 11
-sourceDigest = "041547beeedee545fe176e181931da57d0eb4256044c1e6f9b6ee774c4f7e7cf"
+sourceDigest = "91f1f13c166878377ecf56355de13e8a293961d5a91492c6468299c7ca02bd2b"
 +++
 
 ## Instale e copie os assets do navegador
 
 ```sh
-npm install pdfmake@0.3.15
+npm install pdfmake@0.3.16
 ```
 
 Copie `node_modules/pdfmake/build/pdfmake.min.js` e `node_modules/pdfmake/build/vfs_fonts.js` para junto deste arquivo HTML. Sirva o diretório usando seu servidor local de desenvolvimento.

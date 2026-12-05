@@ -56,3 +56,7 @@ Der Server kann nur den mitgelieferten Dokumentationskorpus lesen. Er kann keine
 ## Promptvorschlag
 
 > Ich verwende pdfmake 0.3.x in Node.js. Suche in der passenden Dokumentation, bevor du Code erzeugst. Verwende die Node-Singleton-API, registriere Schriften, konfiguriere synchrone Ressourcenrichtlinien, warte Ausgabemethoden mit await ab und nenne die verwendeten Seiten-IDs. Erstelle für jede Anfrage eine neue Dokumentdefinition.
+
+## Versionsvertrag für Agents
+
+Richte Beispiele nach der installierten Version aus, aktuell **0.3.16**, und verwende serverseitig Node >=20.19.0. Die [API-Referenz](/docs/0.3/de/guides/api-reference/) unterscheidet veröffentlichte APIs und lokale Ergänzungen. Das veröffentlichte Paket hat weiterhin seinen bisherigen CommonJS-Einstieg; der Upstream-Entwicklungs-Build verwendet Rolldown mit nativem ESM und einer CJS-Brücke, die einen Singleton teilen. Die mitgelieferten nativen Deklarationen und `validateDocument` dieses Beitrags sind unveröffentlicht: Setze sie bei der npm-Version nicht voraus. Verwende `NodeNext` für Node-TypeScript, beachte umgebungsspezifische Imports und warte auf Ausgabe-Promises. Die Vorabprüfung führt keine Callbacks aus, dekodiert keine Ressourcen und ersetzt kein Rendering. Nutze die gepaarten JS-/TS-Beispiele und [Ressourcenrichtlinien](/docs/0.3/de/guides/resource-security/) statt alter Konstruktor-/Callback-APIs.

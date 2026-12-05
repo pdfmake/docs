@@ -30,6 +30,8 @@ test('all bilingual variants parse and every executable definition passes the br
     }
   }
   assert.ok(checked >= 40);
+  const legacy = context.compileTypeScript('import pdfmake from "pdfmake/js/index.js"; const result = pdfmake.validateDocument({content:["Legacy import"]});');
+  assert.deepEqual(JSON.parse(JSON.stringify(legacy.diagnostics)), [], "Legacy Node declarations must be present in the editor filesystem");
   const invalid = context.compileTypeScript('import type { TDocumentDefinitions } from "pdfmake/interfaces"; const dd: TDocumentDefinitions = {content:[{text:"x",fontSize:"large"}]};');
   assert.ok(invalid.diagnostics.some(item => item.message.includes('not assignable')), 'Actual pdfmake field types must be enforced');
   console.log(`Validated ${Object.keys(variants).length} bilingual variants and ${checked} typed document definitions`);
@@ -44,7 +46,7 @@ test('TypeScript examples retain real annotations while the JavaScript variant e
 
 test('all self-contained examples pass library preflight when the selected runtime supports it', async t => {
   const require = createRequire(import.meta.url);
-  const pdfmake = process.env.PDFMAKE_SOURCE ? require(path.join(process.env.PDFMAKE_SOURCE, 'js/index.js')) : require('pdfmake');
+  const pdfmake = process.env.PDFMAKE_SOURCE ? require(process.env.PDFMAKE_SOURCE) : require('pdfmake');
   if (typeof pdfmake.validateDocument !== 'function') { t.skip('Preflight is unreleased; run with PDFMAKE_SOURCE to test the improved library.'); return; }
   pdfmake.addFonts({ Roboto: { normal: 'Roboto-Regular.ttf', bold: 'Roboto-Medium.ttf', italics: 'Roboto-Italic.ttf', bolditalics: 'Roboto-MediumItalic.ttf' } });
   const variants = JSON.parse(await fs.readFile(new URL('../data/codeExamples.json', import.meta.url), 'utf8'));

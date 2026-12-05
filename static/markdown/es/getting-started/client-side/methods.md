@@ -173,7 +173,7 @@ pdfMake.createPdf(docDefinition).download();
 
 ## Descargas URL simultáneas {#url-resource-concurrency}
 
-API de desarrollo original para **0.3.16**; no está disponible en el motor 0.3.15 fijado para el playground.
+Disponible desde **0.3.16**.
 
 `setUrlResourceConcurrency(concurrency)` limita las descargas simultáneas por documento de fuentes, imágenes, adjuntos y archivos incrustados. El argumento obligatorio debe ser un entero positivo; el valor predeterminado es `5`. Los cambios afectan a llamadas posteriores a `createPdf()`.
 
@@ -191,7 +191,7 @@ pdfMake.setUrlResourceConcurrency(3);
 
 ## Protocolos URL {#url-protocols}
 
-API de desarrollo original para **0.3.16**; no está disponible en el motor 0.3.15 fijado para el playground.
+Disponible desde **0.3.16**.
 
 `registerUrlProtocol(protocol, handler)` registra o reemplaza un esquema URL; `unregisterUrlProtocol(protocol)` lo elimina y vacía su caché compartida. HTTP y HTTPS están registrados inicialmente. Los nombres no distinguen mayúsculas y admiten dos puntos finales. Sin manejador se usa Fetch; en el navegador también permite esquemas como `blob`.
 

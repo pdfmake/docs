@@ -153,3 +153,7 @@ Novos downloads são armazenados por documento por padrão. `cache: true` armaze
 Consulte [Cache de recursos URL](/docs/0.3/pt-br/getting-started/server-side/methods/#url-resource-caching) para configuração e segurança do cache.
 
 A partir de **0.3.16**, fontes, imagens, anexos e arquivos incorporados podem usar [protocolos URL registrados](/docs/0.3/pt-br/getting-started/server-side/methods/#url-protocols) e compartilham o [limite de downloads por documento](/docs/0.3/pt-br/getting-started/server-side/methods/#url-resource-concurrency).
+
+## Reutilização de imagens
+
+Desde **0.3.15**, imagens base64 e binárias idênticas são deduplicadas para reduzir o tamanho do PDF. Reutilize uma chave do dicionário `images` para maior clareza. Essa reutilização no PDF é independente do cache de rede; consulte [Segurança de recursos](/docs/0.3/pt-br/guides/resource-security/).

@@ -75,3 +75,13 @@ var docDefinition = {
   ]
 };
 ```
+
+## Alignment, separators and pagination
+
+Set `alignment` on the list container to align the text and markers together. An ordered list accepts `separator` as a suffix string or a two-item prefix/suffix array, including spaces. In **0.3.16**, markers follow centered/right-aligned items, stay with their text across page breaks and preserve separators containing spaces.
+
+```js
+var dd = {
+  content: [{ alignment: 'right', separator: ['Item ', '. '], ol: ['First item', 'Second item'] }]
+};
+```

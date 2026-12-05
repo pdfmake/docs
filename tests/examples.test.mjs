@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 import { loadPages } from '../scripts/corpus.mjs';
 
 const require = createRequire(import.meta.url);
-const pdfmake = process.env.PDFMAKE_SOURCE ? require(path.join(process.env.PDFMAKE_SOURCE, 'js/index.js')) : require('pdfmake');
+const pdfmake = process.env.PDFMAKE_SOURCE ? require(process.env.PDFMAKE_SOURCE) : require('pdfmake');
 test('run the exact Node quickstart and invoice code published in the docs', async () => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'pdfmake-doc-examples-'));
   const previous = process.cwd();

@@ -2,7 +2,7 @@
 title = "Démarrage rapide avec Node.js"
 description = "Créez un fichier PDF complet avec pdfmake 0.3 dans Node.js, les polices standard et des sorties fondées sur des Promises."
 weight = 12
-sourceDigest = "d2d4ad138e12a2185cac565e19ab53f194dbba872449069692c7fbea3f8fff22"
+sourceDigest = "8d0c19835dccce596896ed0f0fd06802fe4ab5278e3031f500ee199af6e7b5f3"
 +++
 
 ## Installer
@@ -11,7 +11,7 @@ Utilisez Node.js **20.19 ou ultérieur**. Créez une application et installez pd
 
 ```sh
 npm init -y
-npm install pdfmake@0.3.15
+npm install pdfmake@0.3.16
 ```
 
 La version exacte rend cet exemple reproductible. Consultez les notes de version et effectuez des tests avant de choisir un correctif plus récent.

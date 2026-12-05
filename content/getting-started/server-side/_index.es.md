@@ -1,5 +1,5 @@
 +++
-sourceDigest = "d2d4ad138e12a2185cac565e19ab53f194dbba872449069692c7fbea3f8fff22"
+sourceDigest = "8d0c19835dccce596896ed0f0fd06802fe4ab5278e3031f500ee199af6e7b5f3"
 title = "Inicio rápido con Node.js"
 description = "Crea un archivo PDF completo en Node.js con pdfmake 0.3, fuentes estándar y salida basada en Promise."
 weight = 12
@@ -11,7 +11,7 @@ Usa Node.js **20.19 o posterior**. Crea una aplicación e instala pdfmake:
 
 ```sh
 npm init -y
-npm install pdfmake@0.3.15
+npm install pdfmake@0.3.16
 ```
 
 La versión exacta hace que el ejemplo sea reproducible. Revisa las notas de la versión y prueba antes de elegir un parche más reciente.

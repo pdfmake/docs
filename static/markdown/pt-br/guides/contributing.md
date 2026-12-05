@@ -11,7 +11,7 @@ A biblioteca e este site têm repositórios separados:
 - [bpampuch/pdfmake](https://github.com/bpampuch/pdfmake): motor, bundles, testes e exemplos.
 - [pdfmake/docs](https://github.com/pdfmake/docs): este site de desenvolvimento versionado e as ferramentas de documentação.
 
-A entrada Node da biblioteca é `src/index.js`; a configuração comum fica em `src/base.js`. A integração com o navegador fica em `src/browser-extensions/`. `Printer` prepara os recursos e cria a saída do PDFKit. `DocPreprocessor` normaliza os nós, `DocMeasure` e `TextInlines` os medem, `LayoutBuilder` e `TableProcessor` os distribuem pelas páginas, e `Renderer` grava as instruções de desenho do PDFKit.
+A entrada Node da biblioteca é `src/pdfmake.js`; a configuração comum fica em `src/base.js`. A integração com o navegador fica em `src/browser-extensions/`. `Printer` prepara os recursos e cria a saída do PDFKit. `DocPreprocessor` normaliza os nós, `DocMeasure` e `TextInlines` os medem, `LayoutBuilder` e `TableProcessor` os distribuem pelas páginas, e `Renderer` grava as instruções de desenho do PDFKit.
 
 ## Valide mudanças no motor
 
@@ -22,7 +22,7 @@ npm run build:examples
 npm run test:package
 ```
 
-`npm test` compila artefatos gerados para Node e navegador e, em seguida, executa Mocha e ESLint. Os testes unitários importam o conteúdo compilado em `js/`; recompile depois de editar `src/`. O novo teste de integridade do pacote instala o tarball real em um consumidor temporário com dependências de produção e exercita a saída do Node e os dois bundles de navegador. Ele não substitui testes em navegadores reais.
+`npm test` verifica o contrato de validação gerado, cria bundles Node ESM/CJS nativos e UMD para navegador com Rolldown e executa Vitest e ESLint. Os testes unitários e de integração importam diretamente os módulos fonte; use `npm run test:src` para verificações específicas. Testes dos bundles de navegador exigem uma compilação prévia. Não edite diretamente `js/` ou `build/`. Os testes do pacote verificam imports reais CommonJS, ESM nativos e de navegador, incluindo o singleton compartilhado, usando o arquivo real do pacote. Eles complementam testes em um navegador real.
 
 Ao otimizar, preserve texto, métricas de fontes, herança de estilos e paginação. Acrescente uma regressão de caso extremo e, quando possível, uma comparação com o comportamento anterior. Mantenha benchmarks de desempenho separados dos critérios de correção.
 

@@ -14,7 +14,7 @@ Build a PDF in three steps: configure the runtime, describe the content, then re
 Use Node.js 20 or later. Install the pinned version below, save the complete example as `first-pdf.cjs`, then run `node first-pdf.cjs`.
 
 ```sh
-npm install pdfmake@0.3.15
+npm install pdfmake@0.3.16
 ```
 
 **JavaScript**
@@ -934,6 +934,10 @@ See [URL resource caching](/docs/0.3/getting-started/server-side/methods/#url-re
 
 Starting in **0.3.16**, fonts, images, attachments and embedded files may use [registered URL protocols](/docs/0.3/getting-started/server-side/methods/#url-protocols) and share the per-document [download limit](/docs/0.3/getting-started/server-side/methods/#url-resource-concurrency).
 
+## Image reuse
+
+Since **0.3.15**, identical base64 and binary images are deduplicated to reduce PDF size. Reuse an `images` dictionary key for clarity. This PDF-image reuse is separate from network-resource caching; see [resource security](/docs/0.3/guides/resource-security/).
+
 ---
 
 # Links
@@ -1000,6 +1004,28 @@ var dd: TDocumentDefinitions = {
 - `link` (`string`) - URL to external site
 - `linkToPage` (`number`) - link to page number
 - `linkToDestination` (`string`) - link to document destination
+
+## Unicode hyperlinks
+
+Since **0.3.16**, `link` normalizes internationalized domain names and Unicode URL paths into PDF-compatible ASCII URLs while preserving existing percent escapes. The displayed label is unchanged; Unicode labels still need a suitable font. A hyperlink annotation does not download the target as a document resource.
+
+**JavaScript**
+
+```js
+var dd = {
+  content: [{ text: 'Unicode URL', link: 'https://č.example.com/ΕΛΛΗΝΙΚΑ?search=字#😀' }]
+};
+```
+
+**TypeScript**
+
+```ts
+import type { TDocumentDefinitions } from "pdfmake/interfaces";
+
+var dd: TDocumentDefinitions = {
+  content: [{ text: 'Unicode URL', link: 'https://č.example.com/ΕΛΛΗΝΙΚΑ?search=字#😀' }]
+};
+```
 
 ---
 
@@ -1150,6 +1176,28 @@ var docDefinition: TDocumentDefinitions = {
       ]
     },
   ]
+};
+```
+
+## Alignment, separators and pagination
+
+Set `alignment` on the list container to align the text and markers together. An ordered list accepts `separator` as a suffix string or a two-item prefix/suffix array, including spaces. In **0.3.16**, markers follow centered/right-aligned items, stay with their text across page breaks and preserve separators containing spaces.
+
+**JavaScript**
+
+```js
+var dd = {
+  content: [{ alignment: 'right', separator: ['Item ', '. '], ol: ['First item', 'Second item'] }]
+};
+```
+
+**TypeScript**
+
+```ts
+import type { TDocumentDefinitions } from "pdfmake/interfaces";
+
+var dd: TDocumentDefinitions = {
+  content: [{ alignment: 'right', separator: ['Item ', '. '], ol: ['First item', 'Second item'] }]
 };
 ```
 
@@ -2422,6 +2470,7 @@ short and acyclic so the result is easy to understand.
 | `color`, `background` | Color name or hex string | Text color and text background |
 | `characterSpacing` | Number, points | Additional spacing between characters |
 | `wordBreak` | `'normal'` (default), `'break-all'` | Wrapping behavior |
+| `noWrap` | boolean | Automatic wrapping is disabled; explicit `\n` still starts a new line. |
 | `fontFeatures` | String array | Font-specific typographic features |
 | `style` | String or string array | Named styles to apply |
 | `markerColor` | Color | Bullet marker color |
@@ -2466,7 +2515,59 @@ See [fonts](/docs/0.3/fonts/) for variant registration and character coverage.
 
 ## lineHeightMode
 
-Line-height basis: `fontHeight` (default) or `css` (upstream development); CSS mode uses `fontSize × lineHeight` when lineHeight is explicit.
+Since **0.3.16**, `lineHeightMode` controls an explicitly set `lineHeight`. The default `fontHeight` multiplies the natural font height by `lineHeight`. The `css` mode uses `fontSize × lineHeight` and vertically centers the text in the line box. Without an explicit `lineHeight`, natural font metrics are used.
+
+**JavaScript**
+
+```js
+var dd = {
+  content: [
+    { text: 'Natural font height', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'fontHeight' },
+    { text: 'CSS line box', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'css' }
+  ]
+};
+```
+
+**TypeScript**
+
+```ts
+import type { TDocumentDefinitions } from "pdfmake/interfaces";
+
+var dd: TDocumentDefinitions = {
+  content: [
+    { text: 'Natural font height', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'fontHeight' },
+    { text: 'CSS line box', fontSize: 12, lineHeight: 1.6, lineHeightMode: 'css' }
+  ]
+};
+```
+
+## Wrapping and Unicode
+
+Since **0.3.16**, normal line breaking follows Unicode 18.0.0 (UAX #14), including boundaries across styled inline fragments. `noWrap: true` suppresses automatic wrapping but preserves explicit line breaks. `wordBreak: 'break-all'` uses Unicode code point boundaries and treats CRLF as one explicit break. Fonts must still contain the glyphs you need.
+
+**JavaScript**
+
+```js
+var dd = {
+  content: [
+    { text: 'First line\nSecond line', noWrap: true },
+    { columns: [{ width: 140, text: 'LongUnbrokenIdentifier0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', wordBreak: 'break-all' }] }
+  ]
+};
+```
+
+**TypeScript**
+
+```ts
+import type { TDocumentDefinitions } from "pdfmake/interfaces";
+
+var dd: TDocumentDefinitions = {
+  content: [
+    { text: 'First line\nSecond line', noWrap: true },
+    { columns: [{ width: 140, text: 'LongUnbrokenIdentifier0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', wordBreak: 'break-all' }] }
+  ]
+};
+```
 
 ---
 
@@ -2482,7 +2583,7 @@ SVGs are much like [images](/docs/0.3/document-definition-object/images/) except
 > **Note:** The SVG node expects a valid SVG value. If the value is invalid or empty, an error is thrown.
 
 
-Library [SVG-to-PDFKit](https://github.com/alafr/SVG-to-PDFKit) is used to transformation from SVG to PDF document.
+Library [`@pdfmake/svg-to-pdfkit`](https://github.com/pdfmake/svg-to-pdfkit) is used to transformation from SVG to PDF document.
 
 Node `svg` value can be string or `SVGElement` object (is available only in browser).
 
@@ -2573,6 +2674,10 @@ var docDefinition: TDocumentDefinitions = {
   ]
 };
 ```
+
+## SVG resources and errors
+
+Current versions use the maintained `@pdfmake/svg-to-pdfkit` fork. Since **0.3.15**, invalid or missing images embedded in SVG reject generation instead of being silently omitted. Await the output Promise and handle its error; resource and local-file policies still apply. See [diagnostics](/docs/0.3/guides/errors/).
 
 ---
 
@@ -2839,6 +2944,10 @@ See [errors and diagnostics](/docs/0.3/guides/errors/).
 ## Keep table rows together
 
 Inside `table`, `dontBreakRows: true` keeps a row together when it fits, and `keepWithHeaderRows` keeps that many body rows with `headerRows`. A group that fits a fresh page moves there intact. Repeated headers reduce available body space. For oversized rows or groups, [unbreakable overflow](/docs/0.3/options/#unbreakable-overflow) controls supported relaxation or rejection; repeated headers must always fit together on one page.
+
+## Spans and available width
+
+In current **0.3.16** layouts, long text in a full-width `colSpan` wraps without unnecessarily widening `auto` columns mixed with `*` columns. With `dontBreakRows`, rows connected by `rowSpan` stay together when the group fits. Oversized groups follow the configured [unbreakable overflow behavior](/docs/0.3/options/#unbreakable-overflow).
 
 ---
 
@@ -3169,10 +3278,10 @@ var fonts = {
 
    // download default Roboto font from unpkg.com
    Roboto: {
-     normal: 'https://unpkg.com/pdfmake@0.3.15/build/fonts/Roboto/Roboto-Regular.ttf',
-     bold: 'https://unpkg.com/pdfmake@0.3.15/build/fonts/Roboto/Roboto-Medium.ttf',
-     italics: 'https://unpkg.com/pdfmake@0.3.15/build/fonts/Roboto/Roboto-Italic.ttf',
-     bolditalics: 'https://unpkg.com/pdfmake@0.3.15/build/fonts/Roboto/Roboto-MediumItalic.ttf'
+     normal: 'https://unpkg.com/pdfmake@0.3.16/build/fonts/Roboto/Roboto-Regular.ttf',
+     bold: 'https://unpkg.com/pdfmake@0.3.16/build/fonts/Roboto/Roboto-Medium.ttf',
+     italics: 'https://unpkg.com/pdfmake@0.3.16/build/fonts/Roboto/Roboto-Italic.ttf',
+     bolditalics: 'https://unpkg.com/pdfmake@0.3.16/build/fonts/Roboto/Roboto-MediumItalic.ttf'
    },
 
    // example of usage fonts in collection
@@ -3201,10 +3310,10 @@ var fonts = {
 
    // download default Roboto font from unpkg.com
    Roboto: {
-     normal: 'https://unpkg.com/pdfmake@0.3.15/build/fonts/Roboto/Roboto-Regular.ttf',
-     bold: 'https://unpkg.com/pdfmake@0.3.15/build/fonts/Roboto/Roboto-Medium.ttf',
-     italics: 'https://unpkg.com/pdfmake@0.3.15/build/fonts/Roboto/Roboto-Italic.ttf',
-     bolditalics: 'https://unpkg.com/pdfmake@0.3.15/build/fonts/Roboto/Roboto-MediumItalic.ttf'
+     normal: 'https://unpkg.com/pdfmake@0.3.16/build/fonts/Roboto/Roboto-Regular.ttf',
+     bold: 'https://unpkg.com/pdfmake@0.3.16/build/fonts/Roboto/Roboto-Medium.ttf',
+     italics: 'https://unpkg.com/pdfmake@0.3.16/build/fonts/Roboto/Roboto-Italic.ttf',
+     bolditalics: 'https://unpkg.com/pdfmake@0.3.16/build/fonts/Roboto/Roboto-MediumItalic.ttf'
    },
 
    // example of usage fonts in collection
@@ -3595,8 +3704,8 @@ Standard font bundles are available in the pdfmake package's `build/standard-fon
 For example, to use Helvetica:
 
 ```html
-<script src="https://unpkg.com/pdfmake@0.3.15/build/pdfmake.min.js"></script>
-<script src="https://unpkg.com/pdfmake@0.3.15/build/standard-fonts/Helvetica.js"></script>
+<script src="https://unpkg.com/pdfmake@0.3.16/build/pdfmake.min.js"></script>
+<script src="https://unpkg.com/pdfmake@0.3.16/build/standard-fonts/Helvetica.js"></script>
 <script>
   var docDefinition = {
     content: ['First paragraph', 'Another paragraph'],
@@ -3632,14 +3741,14 @@ Use the docs for your installed version (`npm ls pdfmake`). Start with a minimal
 
 ## JavaScript and TypeScript
 
-This development branch bundles native TypeScript declarations with the library, with separate Node and browser APIs. Install TypeScript without `@types/pdfmake` when using the locally packed branch. The published npm package 0.3.15 still needs its matching community types; the native declarations and preflight API described here are unreleased. The tested compiler is TypeScript 5.9.3.
+This development branch bundles native TypeScript declarations with the library, with separate Node and browser APIs. Install TypeScript without `@types/pdfmake` when using the locally packed branch. The published npm package 0.3.16 still needs its matching community types; the native declarations and preflight API described here are unreleased. The tested compiler is TypeScript 5.9.3.
 
 ```sh
-npm install pdfmake@0.3.15
+npm install pdfmake@0.3.16
 npm install --save-dev typescript@~5.9.3
 ```
 
-Node.js: save this as `document.mts`. Use `NodeNext` so the compiler models actual Node imports. A CommonJS `.cts` file can instead start with `import pdfmake = require("pdfmake")`. Avoid relying on named runtime imports.
+Node.js: save this as `document.mts`. Use `NodeNext` so the compiler follows native ESM imports in the development build. A CommonJS `.cts` file can use `import pdfmake = require("pdfmake")`. Both Node entry points share their singleton. The published 0.3.16 package still uses its existing CommonJS entry; the new conditional native ESM build is part of the upstream development branch.
 
 ```json
 {
@@ -3722,7 +3831,7 @@ Source: https://pdfmake.github.io/docs/0.3/getting-started/client-side/
 ## Install and copy the browser assets
 
 ```sh
-npm install pdfmake@0.3.15
+npm install pdfmake@0.3.16
 ```
 
 Copy `node_modules/pdfmake/build/pdfmake.min.js` and `node_modules/pdfmake/build/vfs_fonts.js` next to this HTML file. Serve the directory with your local development server.
@@ -3974,7 +4083,7 @@ pdfMake.createPdf(docDefinition).download();
 
 ## URL resource concurrency {#url-resource-concurrency}
 
-Upstream development API for **0.3.16**; unavailable in the pinned 0.3.15 playground runtime.
+Available since **0.3.16**.
 
 `setUrlResourceConcurrency(concurrency)` limits concurrent downloads per document for fonts, images, attachments and embedded files. The required argument must be a positive integer; the default is `5`. Changes affect subsequent `createPdf()` calls.
 
@@ -3992,7 +4101,7 @@ pdfMake.setUrlResourceConcurrency(3);
 
 ## URL protocols {#url-protocols}
 
-Upstream development API for **0.3.16**; unavailable in the pinned 0.3.15 playground runtime.
+Available since **0.3.16**.
 
 `registerUrlProtocol(protocol, handler)` registers or replaces a URL scheme; `unregisterUrlProtocol(protocol)` removes it and clears its shared cache. HTTP and HTTPS are registered initially. Scheme names are case-insensitive and accept a trailing colon. Omitting the handler uses Fetch; in browsers this also supports schemes such as `blob`.
 
@@ -4075,7 +4184,7 @@ Use Node.js **20.19 or later**. Create an application and install pdfmake:
 
 ```sh
 npm init -y
-npm install pdfmake@0.3.15
+npm install pdfmake@0.3.16
 ```
 
 The exact version makes this example reproducible. Check release notes and test before choosing a newer patch.
@@ -4395,7 +4504,7 @@ pdfmake.createPdf(docDefinition).write('document.pdf');
 
 ## URL resource concurrency {#url-resource-concurrency}
 
-Upstream development API for **0.3.16**; unavailable in the pinned 0.3.15 playground runtime.
+Available since **0.3.16**.
 
 `setUrlResourceConcurrency(concurrency)` limits concurrent downloads per document for fonts, images, attachments and embedded files. The required argument must be a positive integer; the default is `5`. Changes affect subsequent `createPdf()` calls.
 
@@ -4413,7 +4522,7 @@ pdfmake.setUrlResourceConcurrency(3);
 
 ## URL protocols {#url-protocols}
 
-Upstream development API for **0.3.16**; unavailable in the pinned 0.3.15 playground runtime.
+Available since **0.3.16**.
 
 `registerUrlProtocol(protocol, handler)` registers or replaces a URL scheme; `unregisterUrlProtocol(protocol)` removes it and clears its shared cache. HTTP and HTTPS are registered initially. Scheme names are case-insensitive and accept a trailing colon. Omitting the handler uses Fetch; in browsers this also supports schemes such as `blob`.
 
@@ -4483,7 +4592,7 @@ Source: https://pdfmake.github.io/docs/0.3/getting-started/server-side/supported
 
 ## Engine requirement
 
-The 0.3.15 package declares **Node.js >=20.19.0** in `package.json`. The proposed CI matrix covers Node.js 20, 22, 24 and 26 on Linux, Windows and macOS. Compatibility coverage is separate from upstream Node.js security support.
+The 0.3.16 package declares **Node.js >=20.19.0** in `package.json`. The proposed CI matrix covers Node.js 20, 22, 24 and 26 on Linux, Windows and macOS. Compatibility coverage is separate from upstream Node.js security support.
 
 Use a Node.js release that is still maintained for production. Consult the [official Node.js release schedule](https://github.com/nodejs/Release#release-schedule) before choosing a runtime. Test your own fonts, resources and document workload on the exact version you deploy.
 
@@ -4532,6 +4641,12 @@ Both entry points expose a singleton. Configure fonts, policies and layouts at a
 | `setLocalAccessPolicy(callback)` | Node, since 0.3.8 | Allow local resources only when callback returns `true` synchronously |
 | `addVirtualFileSystem(vfs)` | Browser | Add base64 font/resource data to the virtual filesystem |
 | `addFontContainer(container)` | Browser | Register a packaged font container |
+| `setUrlResourceCaching(enabled)` | Both, since 0.3.14 | Configure shared URL cache writes; disabled by default. Existing shared reads remain possible. |
+| `clearUrlResourceCache()` | Both, since 0.3.14 | Remove shared entries for currently registered URL schemes between generations. |
+| `setUrlResourceConcurrency(concurrency)` | Both, since 0.3.16 | Positive integer download limit per document; default `5`. |
+| `registerUrlProtocol(protocol, handler?)` | Both, since 0.3.16 | Register or replace a URL scheme; omitted handler uses Fetch. |
+| `unregisterUrlProtocol(protocol)` | Both, since 0.3.16 | Remove a scheme handler and clear its shared cache. |
+| `validateDocument(input, options?)` | local branch, unreleased | Read-only static diagnostics; does not execute callbacks or access resources. |
 
 ## Render
 
@@ -4560,7 +4675,7 @@ The library and this site have separate repositories:
 - [bpampuch/pdfmake](https://github.com/bpampuch/pdfmake): engine, bundles, tests and examples.
 - [pdfmake/docs](https://github.com/pdfmake/docs): this versioned developer site and documentation tools.
 
-The library's Node entry is `src/index.js`; common configuration lives in `src/base.js`. Browser integration lives in `src/browser-extensions/`. `Printer` prepares resources and creates PDFKit output. `DocPreprocessor` normalizes nodes, `DocMeasure` and `TextInlines` measure them, `LayoutBuilder` and `TableProcessor` paginate them, and `Renderer` writes PDFKit drawing instructions.
+The library's Node entry is `src/pdfmake.js`; common configuration lives in `src/base.js`. Browser integration lives in `src/browser-extensions/`. `Printer` prepares resources and creates PDFKit output. `DocPreprocessor` normalizes nodes, `DocMeasure` and `TextInlines` measure them, `LayoutBuilder` and `TableProcessor` paginate them, and `Renderer` writes PDFKit drawing instructions.
 
 ## Validate engine changes
 
@@ -4571,7 +4686,7 @@ npm run build:examples
 npm run test:package
 ```
 
-`npm test` builds generated Node and browser artifacts, then runs Mocha and ESLint. Unit tests import compiled `js/`, so rebuild after editing `src/`. Do not edit `js/` or `build/` directly. The new package smoke test installs the actual tarball in a temporary consumer with production dependencies, then exercises Node output and both browser bundles. It does not replace testing in real browsers.
+`npm test` checks the generated validation contract, builds native Node ESM/CJS and browser UMD bundles with Rolldown, and runs Vitest and ESLint. Unit and integration tests import source modules directly; use `npm run test:src` for focused checks. Browser bundle tests require a build. Do not edit `js/` or `build/` directly. Packed consumer tests verify real CommonJS, native ESM and browser imports, including shared singleton state, using the actual tarball. They complement real browser tests.
 
 Preserve text, font metrics, style inheritance and pagination when optimizing. Add an edge-case regression and, when possible, a comparison with the previous behavior. Keep a performance benchmark separate from correctness gates.
 
@@ -4736,7 +4851,7 @@ Source: https://pdfmake.github.io/docs/0.3/guides/invoice/
 
 ## Run the example
 
-Install `pdfmake@0.3.15`, save this as `invoice.cjs`, and run `node invoice.cjs`. It uses standard Helvetica with ASCII content to avoid external resources. Use embedded fonts for wider language coverage.
+Install `pdfmake@0.3.16`, save this as `invoice.cjs`, and run `node invoice.cjs`. It uses standard Helvetica with ASCII content to avoid external resources. Use embedded fonts for wider language coverage.
 
 **JavaScript**
 
@@ -4895,6 +5010,10 @@ The server can only read its bundled documentation corpus. It cannot render PDFs
 ## Suggested prompt
 
 > I use pdfmake 0.3.x in Node.js. Search the matching documentation before generating code. Use the Node singleton API, register fonts, configure synchronous resource policies, await output, and cite the page IDs used. Build a fresh document definition per request.
+
+## Version contract for agents
+
+Target the installed version, currently **0.3.16**, and Node >=20.19.0 for server examples. The [API reference](/docs/0.3/guides/api-reference/) distinguishes released APIs from local additions. The published package still has its existing CommonJS entry; the upstream development build uses Rolldown with native ESM and a CJS bridge sharing one singleton. Bundled native declarations and `validateDocument` in this contribution remain unreleased: do not assume the npm pin provides them. Use `NodeNext` for Node TypeScript, preserve environment-specific imports, and await Promise output. Preflight does not execute callbacks, decode resources or replace rendering. Use the paired JS/TS examples and [resource policies](/docs/0.3/guides/resource-security/) rather than older constructor/callback APIs.
 
 ---
 

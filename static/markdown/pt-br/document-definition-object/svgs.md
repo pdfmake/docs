@@ -10,7 +10,7 @@ SVGs são muito parecidos com [imagens](/docs/0.3/pt-br/document-definition-obje
 > **Note:** O nó SVG espera um valor SVG válido. Se o valor estiver vazio ou for inválido, será lançado um erro.
 
 
-A biblioteca [SVG-to-PDFKit](https://github.com/alafr/SVG-to-PDFKit) é usada para transformar SVG em um documento PDF.
+A biblioteca [`@pdfmake/svg-to-pdfkit`](https://github.com/pdfmake/svg-to-pdfkit) é usada para transformar SVG em um documento PDF.
 
 O valor do nó `svg` pode ser uma string ou um objeto `SVGElement` (disponível somente no navegador).
 
@@ -101,3 +101,7 @@ var docDefinition: TDocumentDefinitions = {
   ]
 };
 ```
+
+## Recursos SVG e erros
+
+As versões atuais usam o fork mantido `@pdfmake/svg-to-pdfkit`. Desde **0.3.15**, imagens incorporadas em SVG ausentes ou inválidas rejeitam a geração em vez de serem omitidas silenciosamente. Aguarde a promessa de saída e trate seu erro; as políticas de recursos e arquivos locais continuam aplicáveis. Consulte [Diagnósticos](/docs/0.3/pt-br/guides/errors/).

@@ -1,5 +1,5 @@
 +++
-sourceDigest = "d6d44c5f7171c788c3abf760326cb58beca47509793b83379def46105f9e26ab"
+sourceDigest = "19909d39394559b32219eb1a27e96ad303b85108c6463385496a7d2baa2dbffa"
 title = "Tablas"
 description = "Crea tablas coherentes con filas, encabezados repetidos, bordes personalizados, anchos y celdas combinadas."
 weight = 2030
@@ -126,3 +126,7 @@ Comprueba `body` antes de cambiar los bordes o los anchos: debe contener matrice
 ## Mantener las filas juntas
 
 Dentro de `table`, `dontBreakRows: true` mantiene cada fila junta si cabe y `keepWithHeaderRows` conserva ese número de filas de contenido con `headerRows`. Un grupo que cabe en una página nueva pasa íntegro a ella. Las cabeceras repetidas reducen el espacio disponible. Para filas o grupos demasiado grandes, [Desbordamiento de bloques indivisibles](/docs/0.3/es/options/#unbreakable-overflow) controla la relajación admitida o el rechazo; las cabeceras repetidas siempre deben caber juntas en una página.
+
+## Extensiones y ancho disponible
+
+En la maquetación actual **0.3.16**, el texto largo de un `colSpan` de ancho completo se ajusta sin ensanchar innecesariamente las columnas `auto` combinadas con `*`. Con `dontBreakRows`, las filas conectadas mediante `rowSpan` permanecen juntas si el grupo cabe. Los grupos demasiado grandes siguen el [comportamiento de desbordamiento configurado](/docs/0.3/es/options/#unbreakable-overflow).

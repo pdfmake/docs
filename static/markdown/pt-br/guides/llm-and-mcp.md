@@ -56,3 +56,7 @@ O servidor só lê o corpus de documentação empacotado. Ele não renderiza PDF
 ## Sugestão de prompt
 
 > Uso pdfmake 0.3.x no Node.js. Consulte a documentação correspondente antes de gerar código. Use a API singleton do Node, registre as fontes, configure políticas síncronas de recursos, aguarde a saída e cite os IDs das páginas usados. Crie uma definição de documento nova para cada solicitação.
+
+## Contrato de versão para agentes
+
+Use a versão instalada, atualmente **0.3.16**, e Node >=20.19.0 para exemplos de servidor. A [referência da API](/docs/0.3/pt-br/guides/api-reference/) distingue APIs publicadas de acréscimos locais. O pacote publicado mantém sua entrada CommonJS anterior; a compilação de desenvolvimento original usa Rolldown com ESM nativo e uma ponte CJS que compartilham um singleton. As declarações nativas incluídas e `validateDocument` desta contribuição não foram publicados: não suponha que existam na versão npm. Use `NodeNext` para TypeScript no Node, respeite imports específicos de cada ambiente e aguarde promessas de saída. A validação prévia não executa callbacks, decodifica recursos nem substitui a renderização. Use os exemplos JS/TS emparelhados e as [políticas de recursos](/docs/0.3/pt-br/guides/resource-security/) em vez das antigas APIs de construtor/callback.

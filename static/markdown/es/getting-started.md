@@ -20,11 +20,11 @@ Usa la documentaciÃ³n correspondiente a la versiÃ³n instalada (`npm ls pdfma
 Esta rama de desarrollo incluye declaraciones TypeScript propias con la biblioteca y separa las API de Node y navegador. Para el paquete construido localmente, instala TypeScript sin `@types/pdfmake`. El paquete npm publicado 0.3.15 aún necesita sus tipos comunitarios correspondientes; las declaraciones nativas y la validación previa descritas aquí todavía no están publicadas. El compilador comprobado es TypeScript 5.9.3.
 
 ```sh
-npm install pdfmake@0.3.15
+npm install pdfmake@0.3.16
 npm install --save-dev typescript@~5.9.3
 ```
 
-Node.js: guarda este ejemplo como `document.mts`. `NodeNext` permite al compilador seguir la resoluciÃ³n real de Node. Un archivo CommonJS `.cts` puede empezar con `import pdfmake = require("pdfmake")`. Evita depender de imports de ejecuciÃ³n con nombre.
+Node.js: guarda el ejemplo como `document.mts`. `NodeNext` sigue los imports ESM nativos de la compilación de desarrollo. Un archivo CommonJS `.cts` puede usar `import pdfmake = require("pdfmake")`. Ambas entradas Node comparten su singleton. El paquete publicado 0.3.16 aún usa su entrada CommonJS anterior; la nueva compilación ESM nativa condicional forma parte de la rama de desarrollo original.
 
 ```json
 {

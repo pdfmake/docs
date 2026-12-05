@@ -10,7 +10,7 @@ Verwende **Node.js 20.19 oder neuer**. Erstelle eine Anwendung und installiere p
 
 ```sh
 npm init -y
-npm install pdfmake@0.3.15
+npm install pdfmake@0.3.16
 ```
 
 Die genaue Version macht das Beispiel reproduzierbar. Prüfe die Versionshinweise und teste, bevor du ein neueres Patch-Release auswählst.

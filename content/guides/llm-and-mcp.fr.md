@@ -2,7 +2,7 @@
 title = "Intégration LLM et MCP"
 description = "Utilisez les ressources Markdown versionnées, llms.txt et un serveur MCP local en lecture seule pour la documentation pdfmake 0.3."
 weight = 6
-sourceDigest = "f369b718c3c46a1865fd7a38d3ccd5b001b457935d5a0a4bd9fccb22d194bbd3"
+sourceDigest = "e973af975f63475866b3cbcf241f83a12dc6898f4e3455535f4d85f37a42bf87"
 +++
 
 ## Utiliser la documentation sans MCP
@@ -57,3 +57,7 @@ Le serveur ne peut lire que son corpus de documentation intégré. Il ne peut pa
 ## Exemple de prompt
 
 > J’utilise pdfmake 0.3.x dans Node.js. Consulte la documentation correspondant à cette version avant de générer du code. Utilise l’API singleton Node, enregistre les polices, configure des politiques de ressources synchrones, attends la sortie et cite les identifiants des pages utilisées. Crée une nouvelle définition de document pour chaque requête.
+
+## Contrat de version pour les agents
+
+Ciblez la version installée, actuellement **0.3.16**, et Node >=20.19.0 côté serveur. La [référence API](/docs/0.3/fr/guides/api-reference/) distingue les API publiées des ajouts locaux. Le paquet publié conserve son entrée CommonJS existante ; la compilation de développement amont utilise Rolldown avec ESM natif et un pont CJS partageant un singleton. Les déclarations natives intégrées et `validateDocument` de cette contribution ne sont pas publiés : ne les supposez pas présents dans la version npm. Utilisez `NodeNext` pour TypeScript sous Node, respectez les imports propres à chaque environnement et attendez les promesses de sortie. La validation préalable n’exécute pas de callbacks, ne décode pas les ressources et ne remplace pas le rendu. Utilisez les exemples JS/TS appariés et les [règles de ressources](/docs/0.3/fr/guides/resource-security/) plutôt que les anciennes API à constructeur/callback.

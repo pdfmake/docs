@@ -3,7 +3,7 @@ title = "Images"
 description = "Intégrez des images PNG et JPEG depuis des URL de données, des ressources nommées, des fichiers ou des URL externes autorisées."
 weight = 2100
 alwaysopen = true
-sourceDigest = "d64a5d7d52e1a936b1f840f74fc7cf079f6c6bb43f3ed8d89595c9f9e9773a0c"
+sourceDigest = "1841bcdd8c4ac0ad1b7ca9ec9342f9dbe9a72477b926428d3509f6e19aef1e90"
 +++
 
 ## Réutiliser des données PNG ou JPEG intégrées
@@ -79,3 +79,7 @@ Les nouveaux téléchargements sont conservés par document par défaut. `cache:
 Consultez [le cache des ressources URL](/docs/0.3/fr/getting-started/server-side/methods/#url-resource-caching) pour la configuration et la sécurité du cache.
 
 À partir de **0.3.16**, les polices, images, pièces jointes et fichiers intégrés peuvent utiliser des [protocoles URL enregistrés](/docs/0.3/fr/getting-started/server-side/methods/#url-protocols) et partagent la [limite de téléchargement par document](/docs/0.3/fr/getting-started/server-side/methods/#url-resource-concurrency).
+
+## Réutiliser les images
+
+Depuis **0.3.15**, les images base64 et binaires identiques sont dédupliquées pour réduire la taille du PDF. Réutilisez une clé du dictionnaire `images` pour plus de clarté. Cette réutilisation dans le PDF est distincte du cache réseau ; voir [Sécurité des ressources](/docs/0.3/fr/guides/resource-security/).

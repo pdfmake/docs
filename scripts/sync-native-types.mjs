@@ -4,11 +4,11 @@ import { createHash } from 'node:crypto';
 const library = process.argv[2];
 if (!library) throw new Error('Usage: node scripts/sync-native-types.mjs /path/to/pdfmake [--check]');
 const target = new URL('../tooling/pdfmake-types/', import.meta.url);
-const names = ['package.json', 'interfaces.d.ts', 'types/interfaces.d.ts', 'types/index.d.ts', 'types/browser.d.ts', 'types/LICENSE', 'build/pdfmake.d.ts', 'build/pdfmake.min.d.ts', 'build/vfs_fonts.d.ts'];
+const names = ['package.json', 'interfaces.d.ts', 'types/interfaces.d.ts', 'types/index.d.ts', 'types/index.d.mts', 'types/browser.d.ts', 'types/LICENSE', 'js/pdfmake.node.d.cts', 'js/pdfmake.node.d.mts', 'build/pdfmake.d.ts', 'build/pdfmake.min.d.ts', 'build/vfs_fonts.d.ts'];
 const hashes = {};
 for (const name of names) {
   let content = await fs.readFile(path.join(library, name), 'utf8');
-  if (name === 'package.json') { const source = JSON.parse(content); content = JSON.stringify({ name: source.name, version: source.version, types: source.types, description: 'Declaration-only snapshot of the local unreleased library branch; not a published runtime.' }, null, 2) + '\n'; }
+  if (name === 'package.json') { const source = JSON.parse(content); content = JSON.stringify({ name: source.name, version: source.version, types: source.types, exports: source.exports, description: 'Declaration-only snapshot of the local unreleased library branch; not a published runtime.' }, null, 2) + '\n'; }
   content = content.replaceAll('\r\n', '\n');
   hashes[name] = createHash('sha256').update(content).digest('hex');
   const file = new URL(name, target);

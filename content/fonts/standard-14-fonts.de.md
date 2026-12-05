@@ -3,7 +3,7 @@ title = "Die 14 Standardschriften"
 description = "Verwende Standardschriftfamilien von PDF in Node.js und Browser-Bundles; beachte die begrenzte Zeichenkodierung."
 weight = 15
 alwaysopen = true
-sourceDigest = "97e121c450627f6a28bd0c6afdd0e427620885461a4142d16c9e79748617fb9c"
+sourceDigest = "73ae1194968f6e60a046e4d0c625ed54d757fd1ca52d7713e1fe8116c7d97577"
 +++
 
 PDF enthält [14 Standardschriften](http://www.enfocus.com/manuals/ReferenceGuide/PS/18/enUS/en-us/common/pse/concept/c_aa1044513.html).
@@ -66,8 +66,8 @@ Bundles mit Standardschriften sind im Verzeichnis `build/standard-fonts/` des pd
 Beispiel für Helvetica:
 
 ```html
-<script src="https://unpkg.com/pdfmake@0.3.15/build/pdfmake.min.js"></script>
-<script src="https://unpkg.com/pdfmake@0.3.15/build/standard-fonts/Helvetica.js"></script>
+<script src="https://unpkg.com/pdfmake@0.3.16/build/pdfmake.min.js"></script>
+<script src="https://unpkg.com/pdfmake@0.3.16/build/standard-fonts/Helvetica.js"></script>
 <script>
   var docDefinition = {
     content: ['First paragraph', 'Another paragraph'],

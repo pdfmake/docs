@@ -11,7 +11,7 @@ The library and this site have separate repositories:
 - [bpampuch/pdfmake](https://github.com/bpampuch/pdfmake): engine, bundles, tests and examples.
 - [pdfmake/docs](https://github.com/pdfmake/docs): this versioned developer site and documentation tools.
 
-The library's Node entry is `src/index.js`; common configuration lives in `src/base.js`. Browser integration lives in `src/browser-extensions/`. `Printer` prepares resources and creates PDFKit output. `DocPreprocessor` normalizes nodes, `DocMeasure` and `TextInlines` measure them, `LayoutBuilder` and `TableProcessor` paginate them, and `Renderer` writes PDFKit drawing instructions.
+The library's Node entry is `src/pdfmake.js`; common configuration lives in `src/base.js`. Browser integration lives in `src/browser-extensions/`. `Printer` prepares resources and creates PDFKit output. `DocPreprocessor` normalizes nodes, `DocMeasure` and `TextInlines` measure them, `LayoutBuilder` and `TableProcessor` paginate them, and `Renderer` writes PDFKit drawing instructions.
 
 ## Validate engine changes
 
@@ -22,7 +22,7 @@ npm run build:examples
 npm run test:package
 ```
 
-`npm test` builds generated Node and browser artifacts, then runs Mocha and ESLint. Unit tests import compiled `js/`, so rebuild after editing `src/`. Do not edit `js/` or `build/` directly. The new package smoke test installs the actual tarball in a temporary consumer with production dependencies, then exercises Node output and both browser bundles. It does not replace testing in real browsers.
+`npm test` checks the generated validation contract, builds native Node ESM/CJS and browser UMD bundles with Rolldown, and runs Vitest and ESLint. Unit and integration tests import source modules directly; use `npm run test:src` for focused checks. Browser bundle tests require a build. Do not edit `js/` or `build/` directly. Packed consumer tests verify real CommonJS, native ESM and browser imports, including shared singleton state, using the actual tarball. They complement real browser tests.
 
 Preserve text, font metrics, style inheritance and pagination when optimizing. Add an edge-case regression and, when possible, a comparison with the previous behavior. Keep a performance benchmark separate from correctness gates.
 

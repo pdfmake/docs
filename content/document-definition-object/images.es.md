@@ -1,5 +1,5 @@
 +++
-sourceDigest = "d64a5d7d52e1a936b1f840f74fc7cf079f6c6bb43f3ed8d89595c9f9e9773a0c"
+sourceDigest = "1841bcdd8c4ac0ad1b7ca9ec9342f9dbe9a72477b926428d3509f6e19aef1e90"
 title = "Imágenes"
 description = "Incrusta imágenes PNG y JPEG desde data URLs, recursos con nombre, archivos o URL externas aprobadas."
 weight = 2100
@@ -79,3 +79,7 @@ Las nuevas descargas se guardan por documento de forma predeterminada. `cache: t
 Consulta [Caché de recursos URL](/docs/0.3/es/getting-started/server-side/methods/#url-resource-caching) para conocer su configuración y seguridad.
 
 A partir de **0.3.16**, fuentes, imágenes, adjuntos y archivos incrustados pueden usar [protocolos URL registrados](/docs/0.3/es/getting-started/server-side/methods/#url-protocols) y comparten el [límite de descarga por documento](/docs/0.3/es/getting-started/server-side/methods/#url-resource-concurrency).
+
+## Reutilización de imágenes
+
+Desde **0.3.15**, las imágenes base64 y binarias idénticas se deduplican para reducir el tamaño del PDF. Reutiliza una clave del diccionario `images` para mayor claridad. Esta reutilización dentro del PDF es independiente de la caché de red; consulta [Seguridad de recursos](/docs/0.3/es/guides/resource-security/).

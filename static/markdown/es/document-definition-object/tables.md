@@ -246,3 +246,7 @@ Comprueba `body` antes de cambiar los bordes o los anchos: debe contener matrice
 ## Mantener las filas juntas
 
 Dentro de `table`, `dontBreakRows: true` mantiene cada fila junta si cabe y `keepWithHeaderRows` conserva ese número de filas de contenido con `headerRows`. Un grupo que cabe en una página nueva pasa íntegro a ella. Las cabeceras repetidas reducen el espacio disponible. Para filas o grupos demasiado grandes, [Desbordamiento de bloques indivisibles](/docs/0.3/es/options/#unbreakable-overflow) controla la relajación admitida o el rechazo; las cabeceras repetidas siempre deben caber juntas en una página.
+
+## Extensiones y ancho disponible
+
+En la maquetación actual **0.3.16**, el texto largo de un `colSpan` de ancho completo se ajusta sin ensanchar innecesariamente las columnas `auto` combinadas con `*`. Con `dontBreakRows`, las filas conectadas mediante `rowSpan` permanecen juntas si el grupo cabe. Los grupos demasiado grandes siguen el [comportamiento de desbordamiento configurado](/docs/0.3/es/options/#unbreakable-overflow).

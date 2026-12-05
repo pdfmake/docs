@@ -17,14 +17,14 @@ Use the docs for your installed version (`npm ls pdfmake`). Start with a minimal
 
 ## JavaScript and TypeScript
 
-This development branch bundles native TypeScript declarations with the library, with separate Node and browser APIs. Install TypeScript without `@types/pdfmake` when using the locally packed branch. The published npm package 0.3.15 still needs its matching community types; the native declarations and preflight API described here are unreleased. The tested compiler is TypeScript 5.9.3.
+This development branch bundles native TypeScript declarations with the library, with separate Node and browser APIs. Install TypeScript without `@types/pdfmake` when using the locally packed branch. The published npm package 0.3.16 still needs its matching community types; the native declarations and preflight API described here are unreleased. The tested compiler is TypeScript 5.9.3.
 
 ```sh
-npm install pdfmake@0.3.15
+npm install pdfmake@0.3.16
 npm install --save-dev typescript@~5.9.3
 ```
 
-Node.js: save this as `document.mts`. Use `NodeNext` so the compiler models actual Node imports. A CommonJS `.cts` file can instead start with `import pdfmake = require("pdfmake")`. Avoid relying on named runtime imports.
+Node.js: save this as `document.mts`. Use `NodeNext` so the compiler follows native ESM imports in the development build. A CommonJS `.cts` file can use `import pdfmake = require("pdfmake")`. Both Node entry points share their singleton. The published 0.3.16 package still uses its existing CommonJS entry; the new conditional native ESM build is part of the upstream development branch.
 
 ```json
 {
